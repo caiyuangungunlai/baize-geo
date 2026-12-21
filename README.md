@@ -15,3 +15,6 @@ python3 baize_geo.py serve  # http://127.0.0.1:8767
 机器人：https://t.me/BaizeGlobalIndexBot
 
 不承诺引用/排名/收入；GEO 是长期运营：可抓取→可理解→可引用→可监测。
+
+## 授权/分销
+免费/Pro¥99/Growth¥299/Agency¥999/分销¥2999，详见 docs/PRICING-RESELLER.md；授权码 baize_license.py issue/verify。
