@@ -60,3 +60,16 @@ def main():
         print("http://127.0.0.1:8767"); HTTPServer(("127.0.0.1",8767),H).serve_forever()
     else: p.print_help()
 if __name__=="__main__": main()
+# v2 GEOFlow-inspired pipeline (original implementation)
+PLATFORMS=["ChatGPT Search","Perplexity","Claude","Gemini/AI Overviews","豆包","Kimi","秘塔","DeepSeek","文心","天工"]
+def quality_gate(text):
+    score=0; issues=[]
+    if re.search(r"\d+%|¥\d|\$\d",text): score+=25
+    else: issues.append("缺数字/数据溯源")
+    if "http" in text: score+=25
+    else: issues.append("缺引用来源")
+    if not re.search(r"最强|第一|保证|100%|稳赚",text): score+=30
+    else: issues.append("绝对化/广告合规风险")
+    if len(text)>200: score+=20
+    else: issues.append("内容太短")
+    return {"score":score,"pass":score>=85,"manual_review":70<=score<85,"blocked":score<70,"issues":issues}
