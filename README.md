@@ -18,3 +18,6 @@ python3 baize_geo.py serve  # http://127.0.0.1:8767
 
 ## 授权/分销
 免费/Pro¥99/Growth¥299/Agency¥999/分销¥2999，详见 docs/PRICING-RESELLER.md；授权码 baize_license.py issue/verify。
+
+## 后台(客户/授权/分销/佣金)
+`BAIZE_ADMIN_KEY=口令 BAIZE_LICENSE_SECRET=密钥 python3 baize_admin.py serve` 打开 http://127.0.0.1:8769/admin 登录看板,建单/核验开通/加分销商一页完成。分销支付流程见 docs/RESELLER-PAYMENT.md。
