@@ -1,0 +1,3 @@
+baize_admin.db
+.env*
+__pycache__/
