@@ -10,3 +10,7 @@
 自己直接可用：demo生成文件部署到网站根目录，audit查分，serve网页审计。无网站先用GitHub主页+文章做事实母库。
 
 参考：姚金刚GEOFlow公开方法、Princeton GEO研究，原创实现不复制代码。
+
+
+## 2026-12-22 落地
+审计十维（答案优先/不绕弯/主张出处/外链/结构化/FAQ/llms+Schema/实体一致/关键词/合规红线）、答案优先改写器、多平台监测库（ChatGPT/Perplexity/DeepSeek/豆包/元宝）、质检门禁8项（合规必过）。网页版与Python版同逻辑。
