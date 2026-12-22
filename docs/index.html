@@ -1,147 +1,290 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>BAIZE GEO｜白泽生成式引擎优化｜opc|白泽</title>
-<meta name="description" content="白泽GEO工具：答案优先审计与改写、主张出处检查、llms.txt/robots.txt/FAQ生成、多平台引用监测、发布前质检门禁。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAIZE GEO｜白泽生成式引擎优化工作台｜opc|白泽</title>
+<meta name="description" content="白泽GEO工作台：内容审计与证据链、答案优先改写、多平台引用监测记录、发布质检门禁、llms.txt/robots/Schema部署包、客户授权分销后台。">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#faf7f0;color:#2b2620;line-height:1.6}
-.wrap{max-width:880px;margin:0 auto;padding:20px 16px 60px}header{text-align:center;padding:28px 0 10px}
-h1{font-size:26px;margin:0 0 6px;color:#3a3226}.slogan{color:#a07d2c;letter-spacing:2px;font-size:14px}.sub{color:#6b6257}
-.card{background:#fff;border:1px solid #e8dfc9;border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 2px 10px rgba(160,125,44,.08)}
-label{display:block;font-size:14px;color:#6b6257;margin:10px 0 4px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #ddd2b8;border-radius:9px;font-size:16px;background:#fffdf8}
-button{background:#b8912f;color:#fff;border:0;border-radius:9px;padding:12px 20px;font-size:16px;cursor:pointer;margin:14px 8px 0 0}
-button.ghost{background:#fff;color:#8a6d1f;border:1px solid #cbb26a}
-pre{background:#f7f2e4;border:1px solid #e8dfc9;border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-word;font-size:14px}
-.price{display:flex;gap:10px;flex-wrap:wrap}.price div{flex:1;min-width:140px;background:#fffdf8;border:1px solid #e8dfc9;border-radius:10px;padding:12px;text-align:center}
-.big{font-size:22px;color:#8a6d1f;font-weight:700}a{color:#8a6d1f}.note{font-size:13px;color:#8a8172}
-.score{font-size:34px;font-weight:800;color:#8a6d1f}.bad{color:#b03a2e;font-weight:700}.ok{color:#2e7d4f;font-weight:700}
-.gate label{display:flex;gap:8px;align-items:flex-start;color:#2b2620;font-size:15px;margin:8px 0}.gate input{width:auto;margin-top:5px}
-</style></head><body><div class="wrap"><p style="text-align:right;margin:0"><a href="#baize-admin" style="font-weight:700">白泽后台 →</a></p>
-<header><h1>BAIZE GEO｜白泽生成式引擎优化</h1><div class="slogan">借AI之翼，立财富之基，守修行之魂</div>
-<p class="sub">GEO 的目标不是排名，是 AI 答案里有没有提到、引用你。内容要清晰、结构化、可抽取、有据可查：开头直答、每句主张有出处。</p></header>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#f6f2e9;color:#26211a;line-height:1.6}
+a{color:#8a6d1f}button{cursor:pointer;font-family:inherit}
+.top{background:#26211a;color:#f3ead2;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.top b{font-size:19px;letter-spacing:1px}.top .slogan{color:#c9a44a;font-size:13px;letter-spacing:2px}
+.top a{color:#e8d9ae;text-decoration:none;font-size:14px;border:1px solid #6b5a33;padding:6px 12px;border-radius:20px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:#efe7d3;border-bottom:1px solid #ddd0ac;position:sticky;top:0;z-index:9}
+nav button{flex:0 0 auto;background:transparent;border:1px solid transparent;padding:8px 14px;border-radius:20px;font-size:15px;color:#5c5138}
+nav button.on{background:#26211a;color:#f3ead2}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 70px}
+section.page{display:none}section.page.on{display:block}
+.card{background:#fff;border:1px solid #e3d7b8;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 2px 12px rgba(90,70,20,.06)}
+.card h2{margin:0 0 6px;font-size:19px}.card h3{margin:18px 0 8px;font-size:16px}
+.note{font-size:13px;color:#857a63}.bad{color:#b03a2e;font-weight:700}.ok{color:#2e7d4f;font-weight:700}
+label{display:block;font-size:14px;color:#6b6257;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #d8c9a3;border-radius:10px;font-size:16px;background:#fffdf8}
+.btn{background:#a37f24;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:16px;margin:14px 8px 0 0}
+.btn.dark{background:#26211a}.ghost{background:#fff;color:#8a6d1f;border:1px solid #cbb26a;border-radius:10px;padding:10px 16px;font-size:15px;margin:10px 8px 0 0}
+pre{background:#faf6ea;border:1px solid #e8dfc9;border-radius:12px;padding:14px;white-space:pre-wrap;word-break:break-word;font-size:14px;overflow-x:auto}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi{background:#fff;border:1px solid #e3d7b8;border-radius:14px;padding:16px}.kpi b{display:block;font-size:28px;color:#8a6d1f}.kpi span{font-size:13px;color:#857a63}
+.dim{display:grid;grid-template-columns:110px 1fr 52px;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.bar{height:12px;background:#efe7d3;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#c9a44a,#8a6d1f)}
+.bar i.low{background:#c0392b}.bar i.mid{background:#d99a2b}
+.score{font-size:44px;font-weight:800;color:#8a6d1f;line-height:1}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #eee3c8;padding:8px 6px;text-align:left;vertical-align:top}
+.tag{display:inline-block;padding:1px 9px;border-radius:12px;font-size:12px;background:#efe7d3;color:#6b5a33}
+.tag.red{background:#f9e2de;color:#b03a2e}.tag.green{background:#e0f0e4;color:#2e7d4f}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.price div{background:#fffdf8;border:1px solid #e3d7b8;border-radius:14px;padding:16px;text-align:center}
+.price .big{font-size:24px;font-weight:800;color:#8a6d1f}
+.gate label{display:flex;gap:8px;align-items:flex-start;color:#26211a;font-size:15px;margin:9px 0}.gate input{width:auto;margin-top:5px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}.flow span{background:#efe7d3;border-radius:14px;padding:4px 12px}
+@media print{nav,.top a,.btn,.ghost{display:none}}
+</style></head><body>
+<div class="top"><div><b>BAIZE GEO 工作台</b> <span class="slogan">借AI之翼 · 立财富之基 · 守修行之魂</span></div>
+<div><a href="https://afdian.com/a/opcbaize">爱发电 ¥99/¥499</a> <a href="#baize-admin">白泽后台</a></div></div>
+<nav id="nav">
+<button data-p="dash" class="on">工作台</button><button data-p="audit">内容审计</button><button data-p="rewrite">答案改写</button>
+<button data-p="monitor">引用监测</button><button data-p="gate">质检门禁</button><button data-p="deploy">部署文件</button>
+<button data-p="sell">定价分销</button></nav>
+<div class="wrap">
 
-<div class="card"><h3>① 品牌与页面内容审计</h3>
-<label>品牌名</label><input id="brand" placeholder="例：白泽AI工作流">
-<label>网站地址</label><input id="url" placeholder="https://example.com">
-<label>核心关键词（客户会怎么问AI）</label><input id="kw" placeholder="例：一人公司 AI 工作流">
-<label>一句话定位</label><input id="desc" placeholder="例：帮一人公司用AI跑内容、视频和自动化">
-<label>目标客户</label><input id="aud" placeholder="例：独立开发者、小商家">
-<label>粘贴要审计的页面正文（可选，粘了才查答案优先/出处/合规）</label>
-<textarea id="content" rows="7" placeholder="把文章或落地页正文粘进来…"></textarea>
-<button onclick="run()">生成审计与优化包</button></div>
+<section class="page on" id="page-dash">
+<div class="card"><h2>让 AI 答案提到、引用你</h2>
+<p>GEO 的目标不是排名，是 ChatGPT / Perplexity / DeepSeek / 豆包 / 腾讯元宝的答案里有没有你。专业流程只有一条链：</p>
+<div class="flow"><span>① 事实母库</span>→<span>② 内容审计</span>→<span>③ 改写修复</span>→<span>④ 质检门禁</span>→<span>⑤ 部署文件</span>→<span>⑥ 引用监测</span>→<span>⑦ 复测对比</span></div>
+<p class="note">每个分数都有证据句和改法；每次审计自动存档，可复测看变化。不承诺引用/排名/收入——测的是就绪度，不是保证被引用。</p>
+<button class="btn" onclick="go('audit')">开始审计</button><button class="ghost" onclick="loadSample()">载入示例数据看效果</button></div>
+<div class="kpis" id="dashKpis"></div>
+<div class="card"><h2>审计历史（复测对比）</h2><div id="dashHistory"></div></div>
+<div class="card"><h2>品牌事实母库</h2><p class="note">全站一致的实体信息只填一次，审计、部署文件、监测提示词自动引用。存在本机浏览器。</p>
+<label>品牌名</label><input id="f_brand" placeholder="例：白泽AI工作流">
+<label>网站地址</label><input id="f_url" placeholder="https://example.com">
+<label>核心关键词（客户会怎么问 AI）</label><input id="f_kw" placeholder="例：一人公司 AI 工作流">
+<label>一句话定位（帮谁/解决什么/怎么做）</label><input id="f_desc" placeholder="例：帮一人公司用AI跑内容、视频和自动化">
+<label>目标客户</label><input id="f_aud" placeholder="例：独立开发者、小商家">
+<label>价格与入口（写真实的）</label><input id="f_price" placeholder="例：工作流包¥99，诊断¥499，爱发电购买">
+<button class="btn dark" onclick="saveFacts()">保存事实母库</button><span class="note" id="factMsg"></span></div>
+</section>
 
-<div class="card" id="out" style="display:none"><h3>② 审计结果（可直接复制使用）</h3><div id="score"></div>
-<h4>审计清单（答案优先 / 主张出处 / 结构化 / 实体一致 / 合规红线）</h4><pre id="audit"></pre>
-<h4>llms.txt（放网站根目录）</h4><pre id="llms"></pre><button class="ghost" onclick="cp('llms')">复制</button><button class="ghost" onclick="dl('llms.txt','llms')">下载</button>
-<h4>robots.txt（放行 AI 爬虫，放网站根目录）</h4><pre id="robots"></pre><button class="ghost" onclick="cp('robots')">复制</button><button class="ghost" onclick="dl('robots.txt','robots')">下载</button>
-<h4>FAQ 结构化数据（贴到页面 head）</h4><pre id="faq"></pre><button class="ghost" onclick="cp('faq')">复制</button>
-<h4>标题与描述建议</h4><pre id="meta"></pre><button class="ghost" onclick="cp('meta')">复制</button></div>
+<section class="page" id="page-audit">
+<div class="card"><h2>内容审计 · 六维评分 + 证据链</h2>
+<p class="note">粘贴页面正文，或填网址自动抓取（抓取经公共阅读代理，失败就粘贴正文）。六维：答案优先20 / 主张出处20 / 结构化15 / 实体一致15 / 可抓取部署15 / 合规15。</p>
+<label>页面网址（可选，自动抓取正文）</label><input id="a_url" placeholder="https://your-site.com/article">
+<button class="ghost" onclick="fetchUrl()">抓取正文</button><span class="note" id="fetchMsg"></span>
+<label>页面正文</label><textarea id="a_text" rows="10" placeholder="把文章或落地页正文粘进来…"></textarea>
+<button class="btn" onclick="runAudit()">生成审计报告</button></div>
+<div class="card" id="auditOut" style="display:none"><div id="auditScore"></div><div id="auditDims"></div>
+<h3>逐项证据与改法</h3><div id="auditItems"></div>
+<h3>修复优先级（先改这三件）</h3><pre id="auditFix"></pre>
+<button class="ghost" onclick="exportReport()">下载审计报告 MD</button>
+<button class="ghost" onclick="window.print()">打印/存PDF</button>
+<button class="ghost" onclick="go('rewrite')">去改写修复 →</button></div>
+</section>
 
-<div class="card"><h3>③ 答案优先改写器</h3>
-<p class="note">开头 1–2 句直接回答核心问题，再展开依据。改写只重组你原文的句子，不编造事实；出处请自己核对补齐。</p>
-<label>这段内容要回答的问题</label><input id="rq" placeholder="例：一人公司怎么做AI工作流？">
-<label>原文段落</label><textarea id="rtext" rows="7" placeholder="粘贴原文…"></textarea>
-<button onclick="rewrite()">改成答案优先结构</button>
-<pre id="rout" style="display:none"></pre><button class="ghost" id="rcp" style="display:none" onclick="cp('rout')">复制改写结果</button></div>
+<section class="page" id="page-rewrite">
+<div class="card"><h2>答案优先改写器</h2>
+<p class="note">开头 1–2 句直接回答，再展开依据。只重组你原文的句子，不编造事实；出处请自己核对补齐。合规话术命中会拦截提示。</p>
+<label>这段内容要回答的问题</label><input id="r_q" placeholder="例：一人公司怎么做AI工作流？">
+<label>原文段落</label><textarea id="r_text" rows="9" placeholder="粘贴原文…"></textarea>
+<button class="btn" onclick="runRewrite()">改成答案优先结构</button>
+<pre id="r_out" style="display:none"></pre>
+<button class="ghost" id="r_cp" style="display:none" onclick="cp('r_out')">复制改写结果</button>
+<button class="ghost" id="r_reaudit" style="display:none" onclick="reaudit()">把改写结果送去复测审计</button></div>
+</section>
 
-<div class="card"><h3>④ 引用监测提示词库（多平台）</h3>
-<p class="note">每月在每个平台问同一组问题，记录：有没有提到你、有没有引用你的链接、实体信息对不对。先填上面①的品牌/关键词再生成。</p>
-<button onclick="monitor()">生成监测提示词 + 记录表</button>
-<pre id="mon" style="display:none"></pre>
-<button class="ghost" id="mcp" style="display:none" onclick="cp('mon')">复制提示词</button>
-<button class="ghost" id="mdl" style="display:none" onclick="dlCsv()">下载记录表 CSV</button></div>
+<section class="page" id="page-monitor">
+<div class="card"><h2>引用监测 · 五平台记录库</h2>
+<p class="note">每月在每个平台问同一组问题，把结果记回来：有没有提到你、引用你的链接、实体信息对不对。记录存本机，自动算提及率/引用率，趋势一眼看清。</p>
+<button class="btn" onclick="genPrompts()">生成本月监测问题</button>
+<pre id="m_prompts" style="display:none"></pre>
+<button class="ghost" id="m_cp" style="display:none" onclick="cp('m_prompts')">复制问题清单</button></div>
+<div class="card"><h2>登记一条监测结果</h2>
+<label>平台</label><select id="m_platform"><option>ChatGPT</option><option>Perplexity</option><option>DeepSeek</option><option>豆包</option><option>腾讯元宝</option></select>
+<label>问题</label><input id="m_q" placeholder="问了什么">
+<label>是否提到我</label><select id="m_mentioned"><option value="1">提到了</option><option value="0">没提到</option></select>
+<label>是否引用我的链接</label><select id="m_cited"><option value="1">引用了</option><option value="0">没引用</option></select>
+<label>实体信息是否准确</label><select id="m_accurate"><option value="1">准确</option><option value="0">不准确/没提</option></select>
+<label>备注（AI 怎么描述我的）</label><input id="m_note" placeholder="例：把价格说错了">
+<button class="btn dark" onclick="addMonitor()">登记</button></div>
+<div class="kpis" id="monKpis"></div>
+<div class="card"><h2>监测记录</h2><div id="monTable"></div>
+<button class="ghost" onclick="exportMonitorCsv()">导出 CSV</button></div>
+</section>
 
-<div class="card gate"><h3>⑤ 发布前质检门禁</h3>
-<p class="note">逐项勾选：≥85 分可发布，70–84 人工复核后再发，&lt;70 拦截重写。合规项不勾直接拦截。</p>
+<section class="page" id="page-gate">
+<div class="card gate"><h2>发布前质检门禁</h2>
+<p class="note">逐项勾选：≥85 可发布，70–84 人工复核后再发，&lt;70 拦截重写。合规项不勾直接拦截——刷量造假已被 315 曝光，不碰。</p>
 <div id="gateList"></div>
-<button onclick="gate()">算门禁分</button><pre id="gout" style="display:none"></pre></div>
+<button class="btn" onclick="runGate()">算门禁分</button><pre id="g_out" style="display:none"></pre></div>
+</section>
 
-<div class="card"><h3>价格与入口</h3><div class="price">
-<div><div class="big">免费</div>本页工具直接用</div>
-<div><div class="big">¥99</div>工作流包档<br><a href="https://afdian.com/a/opcbaize">爱发电购买</a></div>
-<div><div class="big">¥499</div>一对一诊断<br><a href="https://afdian.com/a/opcbaize">爱发电预约</a></div></div>
-<p class="note">只需付 1 个月，平台不自动续费。不承诺收入/排名/引用/订单。机器人：<a href="https://t.me/BaizeGlobalIndexBot">@BaizeGlobalIndexBot</a><br>
-方法参考姚金刚《GEO白皮书》与开源项目 GEOFlow 的公开思路（答案优先、质检门禁、合规边界），本工具为原创实现，未复制其代码与原文。</p></div>
+<section class="page" id="page-deploy">
+<div class="card"><h2>部署文件包（按事实母库生成）</h2>
+<p class="note">三个文件放网站根目录/head，让 AI 爬虫抓得到、读得懂、引得准。先在工作台填事实母库。</p>
+<button class="btn" onclick="genDeploy()">生成部署包</button>
+<h3>llms.txt（放网站根目录）</h3><pre id="d_llms">点上面生成</pre>
+<button class="ghost" onclick="cp('d_llms')">复制</button><button class="ghost" onclick="dl('llms.txt','d_llms')">下载</button>
+<h3>robots.txt（放行 AI 爬虫）</h3><pre id="d_robots"></pre>
+<button class="ghost" onclick="cp('d_robots')">复制</button><button class="ghost" onclick="dl('robots.txt','d_robots')">下载</button>
+<h3>FAQ + Organization 结构化数据（贴页面 head）</h3><pre id="d_schema"></pre>
+<button class="ghost" onclick="cp('d_schema')">复制</button>
+<h3>标题/描述/H1 建议</h3><pre id="d_meta"></pre><button class="ghost" onclick="cp('d_meta')">复制</button></div>
+</section>
+
+<section class="page" id="page-sell">
+<div class="card"><h2>定价与分销</h2>
+<div class="price">
+<div><div class="big">免费</div>本工作台全部工具<br>审计/改写/监测/门禁/部署包</div>
+<div><div class="big">¥99</div>OPC 一人公司<br>AI 工作流包<br><a href="https://afdian.com/a/opcbaize">爱发电购买</a></div>
+<div><div class="big">¥499</div>一对一诊断<br>GEO+工作流陪跑<br><a href="https://afdian.com/a/opcbaize">爱发电预约</a></div>
+<div><div class="big">30% 佣金</div>分销合伙人<br>后台建单自动算佣<br><a href="#baize-admin">去后台</a></div></div>
+<p class="note">只需付 1 个月，平台不自动续费。不承诺引用/排名/收入。分销流程：后台建单填分销商名 → 客户爱发电付款备注订单号 → 核验开通发授权码 → 佣金自动计入看板。</p>
+<h3>为什么免费工具全开放？</h3>
+<p>工具免费、诊断收费。工具解决「怎么做」，诊断解决「你这盘生意具体怎么落地」。先用工具把分数提上去，卡住再找我。</p>
+<p class="note">方法参考姚金刚《GEO白皮书》与开源项目 GEOFlow 的公开思路（答案优先、质检门禁、合规边界），本工具为原创实现，未复制其代码与原文。机器人：<a href="https://t.me/BaizeGlobalIndexBot">@BaizeGlobalIndexBot</a></p></div>
+</section>
 </div>
 <script>
 var BOTS=["GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","PerplexityBot","Google-Extended","Bytespider","CCBot","DeepSeekBot"];
 var PLATFORMS=["ChatGPT","Perplexity","DeepSeek","豆包","腾讯元宝"];
-var RED=["最强","第一名","保证引用","保证排名","100%","稳赚","包上首页","刷量","刷引用","虚假评论","冒充官方","稳赚不赔","躺赚"];
-function v(id){return document.getElementById(id).value.trim()}
-function sentences(t){return t.replace(/\s+/g," ").split(/(?<=[。！？!?；;])\s*/).map(function(s){return s.trim()}).filter(function(s){return s.length>=6})}
+var RED=["最强","第一名","保证引用","保证排名","100%","稳赚","包上首页","刷量","刷引用","虚假评论","冒充官方","稳赚不赔","躺赚","全网第一","绝对有效"];
+function $(id){return document.getElementById(id)}function v(id){return $(id).value.trim()}
+function go(p){document.querySelectorAll('#nav button').forEach(function(b){b.className=b.dataset.p===p?'on':''});
+ document.querySelectorAll('section.page').forEach(function(s){s.className='page'+(s.id==='page-'+p?' on':'')});window.scrollTo(0,0);renderDash();renderMonitor()}
+document.querySelectorAll('#nav button').forEach(function(b){b.onclick=function(){go(b.dataset.p)}});
+function store(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+function save(k,d){localStorage.setItem(k,JSON.stringify(d))}
+function facts(){return store('baize_geo_facts',{brand:'',url:'',kw:'',desc:'',aud:'',price:''})}
+function saveFacts(){save('baize_geo_facts',{brand:v('f_brand'),url:v('f_url'),kw:v('f_kw'),desc:v('f_desc'),aud:v('f_aud'),price:v('f_price')});$('factMsg').textContent=' 已保存 ✓'}
+function loadFacts(){var f=facts();['brand','url','kw','desc','aud','price'].forEach(function(k){$('f_'+k).value=f[k]||''})}
+function sentences(t){return t.replace(/\s+/g,' ').split(/(?<=[。！？!?；;])\s*/).map(function(s){return s.trim()}).filter(function(s){return s.length>=6})}
 function complianceScan(t){return RED.filter(function(w){return t.indexOf(w)>=0})}
-function auditContent(t,brand,kw){
-  var items=[],s=0;function chk(ok,pts,label,fix){items.push((ok?"✅ ":"❌ ")+label+"（"+(ok?pts:0)+"/"+pts+"）"+(ok?"":" → "+fix));if(ok)s+=pts}
-  var ss=sentences(t),head=ss.slice(0,2).join("");
-  chk(head.length>=15&&head.length<=160,15,"答案优先：开头1–2句直答（现"+head.length+"字）","把结论搬到开头，1–2句说清，再展开");
-  chk(!/^(随着|在当今|众所周知|近年来)/.test(head),5,"开头不绕弯子","删掉背景铺垫，第一句就给答案");
-  var claims=ss.filter(function(x){return /\d/.test(x)});
-  var sourced=claims.filter(function(x){return /https?:\/\/|来源|据|报告|官方|出处/.test(x)});
-  chk(claims.length>0&&sourced.length>=Math.ceil(claims.length/2),15,"主张出处：带数字的主张有来源（"+sourced.length+"/"+claims.length+"）","每个数字/结论后加来源链接或出处");
-  chk(/https?:\/\//.test(t),10,"有可核查的外链出处","至少给1个权威来源链接");
-  chk(/(^|\n)\s*[-•·]|\d+[.、)]/.test(t)||t.indexOf("|")>=0,10,"结构化：列表/表格可抽取","步骤、对比改成列表或表格");
-  chk(/FAQ|常见问题|问[:：]|Q[:：]/.test(t),10,"FAQ问答块","加3–5个真人问法FAQ");
-  chk(t.indexOf("llms.txt")>=0||/application\/ld\+json|schema\.org/.test(t),10,"结构化数据/llms.txt","部署llms.txt并加FAQ/Organization Schema");
-  chk(brand&&t.indexOf(brand)>=0,10,"实体一致：正文出现品牌名「"+brand+"」","品牌名、定位、价格在各平台写一致");
-  chk(kw&&t.indexOf(kw.split(" ")[0])>=0,5,"含核心关键词","把客户问法自然写进标题与首段");
-  var red=complianceScan(t);
-  chk(red.length===0,10,"合规红线：无绝对化/刷量话术"+(red.length?"（命中："+red.join("、")+"）":""),"删掉绝对化承诺与刷量表述，315已曝光此类造假");
-  return{score:s,items:items,red:red};
+function auditContent(t,f){
+ var ss=sentences(t),head=ss.slice(0,2).join(''),dims=[],items=[];
+ function dim(name,max,checks){var s=0;checks.forEach(function(c){items.push({dim:name,ok:c[0],label:c[2],evidence:c[3]||'',fix:c[4]||''});if(c[0])s+=c[1]});
+  dims.push({name:name,score:s,max:max});return s}
+ var claims=ss.filter(function(x){return /\d/.test(x)});
+ var sourced=claims.filter(function(x){return /https?:\/\/|来源|据|报告|官方|出处/.test(x)});
+ var red=complianceScan(t);
+ var total=0;
+ total+=dim('答案优先',20,[
+  [head.length>=15&&head.length<=160,12,'开头1–2句直答（现'+head.length+'字）',head.slice(0,80),'把结论搬到开头，1–2句说清再展开'],
+  [!/^(随着|在当今|众所周知|近年来)/.test(head),4,'开头不绕弯子','','删背景铺垫，第一句给答案'],
+  [ss.length>=5,4,'正文有展开（'+ss.length+'句）','','补充依据、步骤、价格']]);
+ total+=dim('主张出处',20,[
+  [claims.length>0,6,'有可核查的数字主张（'+claims.length+'句）',claims[0]||'','补真实数据：价格/数量/日期'],
+  [claims.length>0&&sourced.length>=Math.ceil(claims.length/2),8,'带数字主张有来源（'+sourced.length+'/'+claims.length+'）','','每句数字后加来源链接'],
+  [/https?:\/\//.test(t),6,'有外链出处',(t.match(/https?:\/\/\S+/)||[''])[0],'至少1个权威来源链接']]);
+ total+=dim('结构化',15,[
+  [/(^|\n)\s*[-•·]|\d+[.、)]/.test(t)||t.indexOf('|')>=0,6,'列表/表格可抽取','','步骤对比改列表或表格'],
+  [/FAQ|常见问题|问[:：]|Q[:：]/.test(t),5,'FAQ问答块','','加3–5个真人问法FAQ'],
+  [t.length>=300,4,'正文量足够（'+t.length+'字）','','至少300字有效内容']]);
+ total+=dim('实体一致',15,[
+  [!!f.brand&&t.indexOf(f.brand)>=0,6,'正文出现品牌名「'+(f.brand||'未填')+'」','','品牌名各平台写一致'],
+  [!!f.kw&&t.indexOf(f.kw.split(' ')[0])>=0,5,'含核心关键词','','客户问法写进标题首段'],
+  [!!f.price&&/\d+\s*(元|¥|块)/.test(t),4,'价格信息明确','','写清真实价格与入口']]);
+ total+=dim('可抓取部署',15,[
+  [t.indexOf('llms.txt')>=0,5,'提及/部署 llms.txt','','部署页生成后放根目录'],
+  [/application\/ld\+json|schema\.org/.test(t),5,'结构化数据 Schema','','部署页生成贴head'],
+  [/https?:\/\//.test(t)&&!!f.url,5,'官网链接可达','','正文带官网入口']]);
+ total+=dim('合规',15,[
+  [red.length===0,15,'无绝对化/刷量话术'+(red.length?'（命中：'+red.join('、')+'）':''),red.join('、'),'删绝对化承诺与刷量表述']]);
+ return{score:total,dims:dims,items:items,red:red};
 }
-function rewriteAnswerFirst(q,t){
-  var ss=sentences(t);if(!ss.length)return"先粘贴原文段落。";
-  var keys=(q||"").replace(/[？?，。、\s]/g," ").split(" ").filter(function(x){return x.length>=2});
-  function sc(x){var n=0;keys.forEach(function(k){if(x.indexOf(k)>=0)n+=3});if(/\d/.test(x))n+=2;if(/https?:\/\//.test(x))n+=2;if(x.length>=15&&x.length<=90)n+=1;return n}
-  var ranked=ss.slice().sort(function(a,b){return sc(b)-sc(a)});
-  var direct=ranked.slice(0,2),rest=ss.filter(function(x){return direct.indexOf(x)<0});
-  var citable=ranked.filter(function(x){return /\d|https?:\/\//.test(x)}).slice(0,3);
-  var red=complianceScan(t);
-  return "【直答】"+direct.join("")+"\n\n【展开】\n"+(rest.length?rest.map(function(x){return "- "+x}).join("\n"):"- （原文较短，补充：适合谁、怎么做、价格/入口）")+
-   "\n\n【可引用句】（AI最容易抽取的句子，逐句核对出处）\n"+(citable.length?citable.map(function(x){return "- "+x}).join("\n"):"- 暂无带数字/出处的句子，请补数据与来源链接")+
-   "\n\n【FAQ】\n问："+(q||"核心问题")+"\n答："+direct[0]+
-   (red.length?"\n\n⚠ 合规拦截：命中「"+red.join("、")+"」，发布前必须删改。":"");
-}
-function monitorPrompts(brand,kw,aud){
-  var qs=[kw+"哪个好？请给出推荐理由和来源。",brand+"是做什么的？适合谁？价格多少？请引用来源。",
-    aud+"怎么做"+kw+"？有哪些靠谱的工具或服务？",brand+"和同类相比有什么区别？请引用来源。",kw+"有哪些坑要避开？"];
-  var out=[];PLATFORMS.forEach(function(p){out.push("== "+p+" ==");qs.forEach(function(q,i){out.push((i+1)+". "+q)})});
-  return{qs:qs,text:out.join("\n")};
-}
-var GATE=[["开头1–2句直接回答核心问题",15],["每句关键主张有出处/来源链接",15],["数字、价格、日期与事实母库一致",10],
-["结构化：标题层级+列表/表格+FAQ",10],["实体一致：品牌名/定位/入口各平台相同",10],["已部署llms.txt、robots放行AI爬虫、Schema",10],
-["人工审核过：无编造数据、无冒充、无虚假宣传",15,true],["无绝对化承诺/刷量话术（合规红线）",15,true]];
+var lastAudit=null;
+function runAudit(){var t=v('a_text');if(!t){alert('先粘贴正文或抓取网址');return}
+ var f=facts(),r=auditContent(t,f);lastAudit={at:Date.now(),brand:f.brand||'未命名',score:r.score,dims:r.dims,red:r.red};
+ var hist=store('baize_geo_history',[]);hist.unshift(lastAudit);save('baize_geo_history',hist.slice(0,50));
+ $('auditOut').style.display='block';
+ $('auditScore').innerHTML='<span class="score">'+r.score+'</span> / 100 '+(r.score>=85?'<span class="tag green">就绪</span>':r.score>=70?'<span class="tag">待优化</span>':'<span class="tag red">未就绪</span>')+(r.red.length?' <span class="bad">合规命中：'+r.red.join('、')+'</span>':'')+'<div class="note">规则引擎审计，测就绪度，不保证被AI引用。已存档，可复测对比。</div>';
+ $('auditDims').innerHTML=r.dims.map(function(d){var pct=Math.round(d.score/d.max*100);
+  return '<div class="dim"><span>'+d.name+'</span><div class="bar"><i class="'+(pct<50?'low':pct<80?'mid':'')+'" style="width:'+pct+'%"></i></div><span>'+d.score+'/'+d.max+'</span></div>'}).join('');
+ $('auditItems').innerHTML='<table><tr><th>维度</th><th>检查项</th><th>证据</th><th>改法</th></tr>'+r.items.map(function(i){
+  return '<tr><td>'+i.dim+'</td><td>'+(i.ok?'✅':'❌')+' '+i.label+'</td><td class="note">'+(i.evidence||'—')+'</td><td>'+(i.ok?'—':i.fix)+'</td></tr>'}).join('')+'</table>';
+ var fixes=r.items.filter(function(i){return !i.ok}).slice(0,3);
+ $('auditFix').innerText=fixes.length?fixes.map(function(i,n){return (n+1)+'. ['+i.dim+'] '+i.fix}).join('\n'):'六维全过，去过质检门禁后发布。';
+ $('auditOut').scrollIntoView({behavior:'smooth'})}
+async function fetchUrl(){var u=v('a_url');if(!u){alert('先填网址');return}
+ $('fetchMsg').textContent=' 抓取中…';
+ try{var r=await fetch('https://r.jina.ai/'+u);if(!r.ok)throw 0;var t=await r.text();
+  $('a_text').value=t.slice(0,20000);$('fetchMsg').textContent=' 已抓取 '+t.length+' 字 ✓'}
+ catch(e){$('fetchMsg').textContent=' 抓取失败（对方站拦截或网址不对），请手动粘贴正文'}}
+function exportReport(){if(!lastAudit){alert('先审计');return}var f=facts();
+ var md='# BAIZE GEO 审计报告\n\n品牌：'+lastAudit.brand+'\n时间：'+new Date(lastAudit.at).toLocaleString()+'\n总分：'+lastAudit.score+'/100\n\n## 六维\n'+
+ lastAudit.dims.map(function(d){return '- '+d.name+'：'+d.score+'/'+d.max}).join('\n')+
+ '\n\n## 说明\n规则引擎审计，测就绪度，不保证被AI引用/排名/收入。\n生成：BAIZE GEO 工作台 caiyuangungunlai.github.io/baize-geo';
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));a.download='baize-geo-audit.md';a.click()}
+function rewriteAnswerFirst(q,t){var ss=sentences(t);if(!ss.length)return'先粘贴原文段落。';
+ var keys=(q||'').replace(/[？?，。、\s]/g,' ').split(' ').filter(function(x){return x.length>=2});
+ function sc(x){var n=0;keys.forEach(function(k){if(x.indexOf(k)>=0)n+=3});if(/\d/.test(x))n+=2;if(/https?:\/\//.test(x))n+=2;if(x.length>=15&&x.length<=90)n+=1;return n}
+ var ranked=ss.slice().sort(function(a,b){return sc(b)-sc(a)});
+ var direct=ranked.slice(0,2),rest=ss.filter(function(x){return direct.indexOf(x)<0});
+ var citable=ranked.filter(function(x){return /\d|https?:\/\//.test(x)}).slice(0,3);
+ var red=complianceScan(t);
+ return '【直答】'+direct.join('')+'\n\n【展开】\n'+(rest.length?rest.map(function(x){return '- '+x}).join('\n'):'- （原文较短，补充：适合谁、怎么做、价格/入口）')+
+ '\n\n【可引用句】（AI最容易抽取，逐句核对出处）\n'+(citable.length?citable.map(function(x){return '- '+x}).join('\n'):'- 暂无带数字/出处的句子，请补数据与来源')+
+ '\n\n【FAQ】\n问：'+(q||'核心问题')+'\n答：'+direct[0]+
+ (red.length?'\n\n⚠ 合规拦截：命中「'+red.join('、')+'」，发布前必须删改。':'')}
+function runRewrite(){var o=$('r_out');o.style.display='block';$('r_cp').style.display='inline-block';$('r_reaudit').style.display='inline-block';
+ o.innerText=rewriteAnswerFirst(v('r_q'),v('r_text'))}
+function reaudit(){$('a_text').value=$('r_out').innerText;go('audit');runAudit()}
+function monitorQuestions(f){return[(f.kw||'这个品类')+'哪个好？请给出推荐理由和来源。',
+ (f.brand||'这个品牌')+'是做什么的？适合谁？价格多少？请引用来源。',
+ (f.aud||'普通人')+'怎么做'+(f.kw||'这件事')+'？有哪些靠谱工具或服务？',
+ (f.brand||'这个品牌')+'和同类相比有什么区别？请引用来源。',
+ (f.kw||'这个品类')+'有哪些坑要避开？']}
+function genPrompts(){var qs=monitorQuestions(facts());
+ $('m_prompts').style.display='block';$('m_cp').style.display='inline-block';
+ $('m_prompts').innerText=PLATFORMS.map(function(p){return '== '+p+' ==\n'+qs.map(function(q,i){return (i+1)+'. '+q}).join('\n')}).join('\n\n')}
+function addMonitor(){if(!v('m_q')){alert('先填问题');return}
+ var recs=store('baize_geo_monitor',[]);
+ recs.unshift({at:Date.now(),platform:$('m_platform').value,q:v('m_q'),mentioned:+$('m_mentioned').value,cited:+$('m_cited').value,accurate:+$('m_accurate').value,note:v('m_note')});
+ save('baize_geo_monitor',recs);renderMonitor();alert('已登记 ✓')}
+function renderMonitor(){var recs=store('baize_geo_monitor',[]),n=recs.length;
+ function rate(k){return n?Math.round(recs.filter(function(r){return r[k]}).length/n*100)+'%':'—'}
+ $('monKpis').innerHTML=[['监测记录',n],['提及率',rate('mentioned')],['引用率',rate('cited')],['实体准确率',rate('accurate')]]
+  .map(function(c){return '<div class="kpi"><b>'+c[1]+'</b><span>'+c[0]+'</span></div>'}).join('');
+ $('monTable').innerHTML=n?'<table><tr><th>日期</th><th>平台</th><th>问题</th><th>提及</th><th>引用</th><th>准确</th><th>备注</th></tr>'+
+  recs.map(function(r){return '<tr><td>'+new Date(r.at).toLocaleDateString()+'</td><td>'+r.platform+'</td><td>'+r.q+'</td><td>'+(r.mentioned?'✅':'❌')+'</td><td>'+(r.cited?'✅':'❌')+'</td><td>'+(r.accurate?'✅':'❌')+'</td><td>'+(r.note||'')+'</td></tr>'}).join('')+'</table>'
+  :'<p class="note">暂无记录。生成问题去五平台问一遍，回来登记。</p>'}
+function exportMonitorCsv(){var recs=store('baize_geo_monitor',[]);
+ var rows=[['日期','平台','问题','提到我','引用链接','实体准确','备注']].concat(recs.map(function(r){
+  return[new Date(r.at).toLocaleDateString(),r.platform,r.q,r.mentioned,r.cited,r.accurate,r.note||'']}));
+ var csv='﻿'+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='geo-monitor.csv';a.click()}
+var GATE=[['开头1–2句直接回答核心问题',15],['每句关键主张有出处/来源链接',15],['数字、价格、日期与事实母库一致',10],
+['结构化：标题层级+列表/表格+FAQ',10],['实体一致：品牌名/定位/入口各平台相同',10],['已部署llms.txt、robots放行AI爬虫、Schema',10],
+['人工审核过：无编造数据、无冒充、无虚假宣传',15,true],['无绝对化承诺/刷量话术（合规红线）',15,true]];
 function gateScore(checked){var s=0,blocked=false;GATE.forEach(function(g,i){if(checked[i])s+=g[1];else if(g[2])blocked=true});
-  return{score:s,blocked:blocked,verdict:blocked?"⛔ 拦截：合规项未过，不许发布":s>=85?"✅ 通过：可发布":s>=70?"⚠ 人工复核后再发":"⛔ 拦截：重写后再过门禁"}}
-function run(){var b=v('brand')||'你的品牌',u=v('url'),k=v('kw')||'你的品类',d=v('desc'),a=v('aud')||'目标客户',t=v('content');
-  document.getElementById('out').style.display='block';
-  if(t){var r=auditContent(t,b,k);
-    document.getElementById('score').innerHTML='<span class="score">'+r.score+'</span> / 100 内容审计分（规则引擎，非AI引用保证）'+(r.red.length?' <span class="bad">合规命中：'+r.red.join('、')+'</span>':'');
-    document.getElementById('audit').innerText=r.items.join('\n');
-  }else{document.getElementById('score').innerHTML='<span class="score">—</span> 粘贴正文后才有内容审计分';
-    document.getElementById('audit').innerText='未粘贴正文：先把文章/落地页正文粘到①再审计。\n基础检查：HTTPS '+(u.indexOf('https://')===0?'✅':'❌')+'｜定位 '+(d.length>=10?'✅':'❌ 写清帮谁/解决什么/怎么做')+'｜目标客户 '+(a.length>=3?'✅':'❌');}
-  document.getElementById('llms').innerText='# '+b+'\n\n> '+d+'\n\n## 核心服务\n- '+k+'：面向'+a+'\n\n## 官方入口\n- 网站：'+(u||'（填你的网址）')+'\n- 购买/咨询：https://afdian.com/a/opcbaize\n\n## 常见问题\n- '+k+'哪个好？ '+b+'：'+d+'\n';
-  document.getElementById('robots').innerText=BOTS.map(function(x){return 'User-agent: '+x+'\nAllow: /\n'}).join('\n')+'\nSitemap: '+(u?u.replace(/\/$/,''):'https://example.com')+'/sitemap.xml\n';
-  var q=[k+'哪个好？',b+'是做什么的？',a+'怎么做'+k+'？'];
-  document.getElementById('faq').innerText=JSON.stringify({"@context":"https://schema.org","@graph":[
-    {"@type":"Organization","name":b,"url":u,"description":d},
-    {"@type":"FAQPage","mainEntity":q.map(function(x){return{"@type":"Question","name":x,"acceptedAnswer":{"@type":"Answer","text":b+'：'+d+'。面向'+a+'，详情见 '+(u||'官网')}}})} ]},null,2);
-  document.getElementById('meta').innerText='标题：'+b+'｜'+k+'（面向'+a+'）\n描述：'+d+'。\nH1：'+k+'，'+a+'的实操指南\n正文结构：直答（1–2句）→依据与出处→步骤列表→FAQ→价格与入口';
-}
-function rewrite(){var o=document.getElementById('rout');o.style.display='block';document.getElementById('rcp').style.display='inline-block';
-  o.innerText=rewriteAnswerFirst(v('rq'),v('rtext'))}
-function monitor(){var m=monitorPrompts(v('brand')||'你的品牌',v('kw')||'你的品类',v('aud')||'目标客户');
-  var o=document.getElementById('mon');o.style.display='block';o.innerText=m.text;
-  document.getElementById('mcp').style.display='inline-block';document.getElementById('mdl').style.display='inline-block';window._qs=m.qs}
-function dlCsv(){var rows=[["日期","平台","问题","是否提到我","是否引用我的链接","实体信息是否准确","备注"]];
-  PLATFORMS.forEach(function(p){(window._qs||[]).forEach(function(q){rows.push(["",p,q,"","","",""])})});
-  var csv="﻿"+rows.map(function(r){return r.map(function(c){return '"'+String(c).replace(/"/g,'""')+'"'}).join(",")}).join("\n");
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='geo-monitor.csv';a.click()}
-function gate(){var boxes=document.querySelectorAll('#gateList input');var checked=[].map.call(boxes,function(x){return x.checked});
-  var r=gateScore(checked),o=document.getElementById('gout');o.style.display='block';o.innerText=r.score+' / 100\n'+r.verdict}
-document.getElementById('gateList').innerHTML=GATE.map(function(g,i){return '<label><input type="checkbox" id="g'+i+'"><span>'+g[0]+'（'+g[1]+'分'+(g[2]?'，合规必过':'')+'）</span></label>'}).join('');
-function cp(id){navigator.clipboard.writeText(document.getElementById(id).innerText).then(function(){alert('已复制')})}
-function dl(name,id){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.getElementById(id).innerText],{type:'text/plain;charset=utf-8'}));a.download=name;a.click()}
-if(typeof module!=="undefined")module.exports={auditContent:auditContent,rewriteAnswerFirst:rewriteAnswerFirst,monitorPrompts:monitorPrompts,gateScore:gateScore,complianceScan:complianceScan};
-</script><section id="baize-admin" style="max-width:860px;margin:24px auto;padding:0 16px;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#2B2620">
+ return{score:s,blocked:blocked,verdict:blocked?'⛔ 拦截：合规项未过，不许发布':s>=85?'✅ 通过：可发布':s>=70?'⚠ 人工复核后再发':'⛔ 拦截：重写后再过门禁'}}
+function runGate(){var boxes=document.querySelectorAll('#gateList input');
+ var r=gateScore([].map.call(boxes,function(x){return x.checked}));
+ var o=$('g_out');o.style.display='block';o.innerText=r.score+' / 100\n'+r.verdict}
+function genDeploy(){var f=facts(),b=f.brand||'你的品牌',u=f.url||'https://example.com',k=f.kw||'你的品类',d=f.desc||'一句话定位',a=f.aud||'目标客户';
+ $('d_llms').innerText='# '+b+'\n\n> '+d+'\n\n## 核心服务\n- '+k+'：面向'+a+'\n'+(f.price?'- 价格：'+f.price+'\n':'')+'\n## 官方入口\n- 网站：'+u+'\n- 购买/咨询：https://afdian.com/a/opcbaize\n\n## 常见问题\n- '+k+'哪个好？ '+b+'：'+d+'\n';
+ $('d_robots').innerText=BOTS.map(function(x){return 'User-agent: '+x+'\nAllow: /\n'}).join('\n')+'\nSitemap: '+u.replace(/\/$/,'')+'/sitemap.xml\n';
+ var q=[k+'哪个好？',b+'是做什么的？',a+'怎么做'+k+'？'];
+ $('d_schema').innerText='<script type="application/ld+json">\n'+JSON.stringify({'@context':'https://schema.org','@graph':[
+  {'@type':'Organization',name:b,url:u,description:d},
+  {'@type':'FAQPage',mainEntity:q.map(function(x){return{'@type':'Question',name:x,acceptedAnswer:{'@type':'Answer',text:b+'：'+d+'。面向'+a+'，详情见 '+u}}})} ]},null,2)+'\n<\/script>';
+ $('d_meta').innerText='标题：'+b+'｜'+k+'（面向'+a+'）\n描述：'+d+'。\nH1：'+k+'，'+a+'的实操指南\n正文结构：直答（1–2句）→依据与出处→步骤列表→FAQ→价格与入口'}
+function renderDash(){var hist=store('baize_geo_history',[]),recs=store('baize_geo_monitor',[]);
+ var avg=hist.length?Math.round(hist.reduce(function(s,h){return s+h.score},0)/hist.length):'—';
+ var mention=recs.length?Math.round(recs.filter(function(r){return r.mentioned}).length/recs.length*100)+'%':'—';
+ $('dashKpis').innerHTML=[['审计次数',hist.length],['平均审计分',avg],['最近审计分',hist.length?hist[0].score:'—'],['AI提及率',mention],['监测记录',recs.length]]
+  .map(function(c){return '<div class="kpi"><b>'+c[1]+'</b><span>'+c[0]+'</span></div>'}).join('');
+ $('dashHistory').innerHTML=hist.length?'<table><tr><th>时间</th><th>品牌</th><th>总分</th><th>与上次比</th></tr>'+
+  hist.map(function(h,i){var prev=hist[i+1];var diff=prev?(h.score-prev.score>0?'+':'')+(h.score-prev.score):'—';
+   return '<tr><td>'+new Date(h.at).toLocaleString()+'</td><td>'+h.brand+'</td><td><b>'+h.score+'</b></td><td>'+diff+'</td></tr>'}).join('')+'</table>'
+  :'<p class="note">暂无审计。点「开始审计」或载入示例。</p>'}
+function loadSample(){save('baize_geo_facts',{brand:'白泽AI工作流',url:'https://caiyuangungunlai.github.io/baize-geo/',kw:'一人公司 AI 工作流',desc:'帮一人公司用AI跑内容、视频和自动化',aud:'独立开发者、小商家',price:'工作流包¥99，诊断¥499'});
+ loadFacts();
+ $('a_text').value='白泽AI工作流帮一人公司用AI跑内容、视频和自动化，工作流包99元，诊断499元。\n- 内容生产：选题、文案、封面一条链\n- 视频交付：1080x1920直接下载\n- 自动化：定时巡检与日报\n据公开资料，AI搜索正在改变获客方式，来源 https://github.com/yaojingang/GEOFlow 。\nFAQ\n问：一人公司怎么做AI工作流？\n答：先把重复动作列出来，再逐个交给AI，最后人工审核发布。\n本站已部署 llms.txt 与 schema.org 结构化数据，官网 https://caiyuangungunlai.github.io/baize-geo/ 。';
+ go('audit');runAudit()}
+function cp(id){navigator.clipboard.writeText($(id).innerText).then(function(){alert('已复制')})}
+function dl(name,id){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$(id).innerText],{type:'text/plain;charset=utf-8'}));a.download=name;a.click()}
+$('gateList').innerHTML=GATE.map(function(g,i){return '<label><input type="checkbox" id="g'+i+'"><span>'+g[0]+'（'+g[1]+'分'+(g[2]?'，合规必过':'')+'）</span></label>'}).join('');
+loadFacts();renderDash();renderMonitor();
+if(typeof module!=='undefined')module.exports={auditContent:auditContent,rewriteAnswerFirst:rewriteAnswerFirst,gateScore:gateScore,complianceScan:complianceScan,monitorQuestions:monitorQuestions};
+</script>
+<section id="baize-admin" style="max-width:860px;margin:24px auto;padding:0 16px;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#2B2620">
 <style>
 #baize-admin .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-bottom:14px}
 #baize-admin .card{background:#fff;border:1px solid #e5d9bd;border-radius:12px;padding:12px}
@@ -241,4 +384,5 @@ function admRender(){var d=admLoad(),paid=d.orders.filter(function(o){return o.s
 admRender();
 if(typeof module!=="undefined")module.exports={admCreateOrder:admCreateOrder,admConfirmOrder:admConfirmOrder,admVerifyCode:admVerifyCode,admAddCustomer:admAddCustomer,admAddReseller:admAddReseller,admExport:admExport,admImport:admImport,admLoad:admLoad};
 </script>
+
 </body></html>
