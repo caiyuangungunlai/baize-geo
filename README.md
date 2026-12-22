@@ -35,4 +35,5 @@ python3 baize_geo.py serve  # （本地运行后浏览器打开）
 免费/Pro¥99/Growth¥299/Agency¥999/分销¥2999，详见 docs/PRICING-RESELLER.md；授权码 baize_license.py issue/verify。
 
 ## 后台(客户/授权/分销/佣金)
-`BAIZE_ADMIN_KEY=口令 BAIZE_LICENSE_SECRET=密钥 python3 baize_admin.py serve` 打开 （本地运行后浏览器打开） 登录看板,建单/核验开通/加分销商一页完成。分销支付流程见 docs/RESELLER-PAYMENT.md。
+手机直接用:工具页 https://caiyuangungunlai.github.io/baize-geo/#baize-admin (右上角「白泽后台」),建单/核验开通发授权码/验码/加客户分销商/看佣金一页完成,数据存本机浏览器,签名密钥只存本机不公开。
+真后台(正式客户与正式授权码):`BAIZE_ADMIN_KEY=口令 BAIZE_LICENSE_SECRET=密钥 python3 baize_admin.py serve` 本地运行,密钥不公开部署。分销支付流程见 docs/RESELLER-PAYMENT.md。
