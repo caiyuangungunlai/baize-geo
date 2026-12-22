@@ -205,6 +205,46 @@ dialog textarea{min-height:68px;resize:vertical}
  .maincol{margin:0}main{padding:0;max-width:none}
  .sheet{box-shadow:none;border:0;margin:0;padding:6px 2px;max-width:none}
 }
+
+/* ===== v3 结构重构：仪表盘/筛选栏/分页/抽屉/设置分组 ===== */
+.ver{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:20px;background:#1e293b;color:#a5b4fc;font-size:10.5px;font-weight:600;letter-spacing:.4px}
+.hello{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#1e1b4b,#312e81 55%,#4f46e5);color:#e0e7ff;border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.hello h2{margin:0;font-size:20px;color:#fff}.hello p{margin:4px 0 0;font-size:13px;color:#c7d2fe}
+.hello .qa{display:flex;gap:8px;flex-wrap:wrap}.hello .qa button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff}
+.hello .qa button:hover{background:rgba(255,255,255,.22)}
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.ministats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow)}
+.mini span{color:var(--mut);font-size:12.5px}.mini b{font-size:17px}
+.dashgrid{display:grid;grid-template-columns:2fr 1fr;gap:14px;align-items:start}
+.dashcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+.timeline{position:relative;margin:4px 0 0 6px;padding-left:18px;border-left:2px solid var(--line2)}
+.timeline .ev{position:relative;padding:5px 0;font-size:13px}
+.timeline .ev::before{content:"";position:absolute;left:-24px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--pri);border:2px solid var(--card)}
+.timeline .ev time{display:block;color:var(--faint);font-size:11.5px}
+.filterbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;box-shadow:var(--shadow)}
+.filterbar .sp{flex:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:4px 11px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:12.5px;cursor:pointer;color:var(--ink2)}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:600}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:10px 2px 0;font-size:13px;color:var(--mut)}
+.pager button{padding:4px 12px}.pager button:disabled{opacity:.4;cursor:default}
+tbody tr.clickable{cursor:pointer}
+#drawer{position:fixed;top:0;right:0;height:100dvh;width:min(400px,92vw);background:var(--card);z-index:90;box-shadow:-16px 0 40px rgba(15,23,42,.2);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+#drawer.open{transform:none}
+#drawer .dhead{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+#drawer .dhead h3{margin:0;font-size:16px}
+#drawer .dbody{padding:14px 18px;overflow:auto;flex:1}
+#drawer .drow{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed var(--line2);font-size:13.5px}
+#drawer .drow span{color:var(--mut);flex:none}#drawer .drow b{text-align:right;font-weight:550;word-break:break-all}
+#drawer .dfoot{display:flex;gap:8px;padding:14px 18px;border-top:1px solid var(--line)}
+#dscrim{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:89;opacity:0;pointer-events:none;transition:.25s}
+#dscrim.show{opacity:1;pointer-events:auto}
+.setgrid{display:grid;grid-template-columns:180px 1fr;gap:14px;align-items:start}
+.setnav{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;position:sticky;top:76px;box-shadow:var(--shadow)}
+.setnav button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;font-size:13.5px;color:var(--ink2)}
+.setnav button:hover{background:var(--hover);color:var(--ink)}
+@media(max-width:900px){.statgrid,.ministats{grid-template-columns:repeat(2,1fr)}.dashgrid{grid-template-columns:1fr}.setgrid{grid-template-columns:1fr}.setnav{position:static;display:flex}.setnav button{width:auto}}
 </style></head><body>
 <div class="app">
 <aside class="side" id="side">
@@ -212,7 +252,7 @@ dialog textarea{min-height:68px;resize:vertical}
  <h1>BAIZE GEO OS<small>AGENCY CONSOLE</small></h1></div>
  <nav id="nav" aria-label="模块导航"></nav>
  <div class="sidefoot"><div class="avatar">六</div>
-  <div class="who"><b>六总 · opc|白泽</b><span><i class="dot"></i>借AI之翼，立财富之基</span></div></div>
+  <div class="who"><b>六总 · opc|白泽</b><span><i class="dot"></i>借AI之翼，立财富之基</span><span class="ver">BAIZE OS v3.0 · 2026-12-23</span></div></div>
 </aside>
 <div class="scrim" id="scrim" onclick="toggleSide(false)"></div>
 <div class="maincol">
@@ -232,6 +272,7 @@ dialog textarea{min-height:68px;resize:vertical}
 </div></div>
 <dialog id="dlg"><h3 id="dlgT"></h3><form id="form" method="dialog"></form>
 <div class="row" style="margin-top:18px"><button class="pri" onclick="saveRec()">保存</button><button onclick="dlg.close()">取消</button></div></dialog>
+<div id="dscrim" onclick="closeDetail()"></div><aside id="drawer" aria-label="详情"></aside>
 <div id="toast" role="status"></div>
 <script>
 "use strict";
@@ -405,9 +446,10 @@ function nav(){const r=$("role").value;
  const cnt={crm:DB.leads.filter(l=>!["已成交","已流失"].includes(l.stage)).length,clients:DB.clients.length,
   diag:DB.audits.filter(a=>a.status!=="已出报告").length,content:DB.contents.filter(c=>c.status==="待审核").length,
   finance:DB.invoices.filter(i=>i.status==="待收款").length};
- let h='<div class="grp">AGENCY CONSOLE</div>';
+ const GRP={dash:"经营",crm:"经营",clients:"经营",intel:"交付",diag:"交付",prompt:"交付",content:"交付",channel:"交付",report:"交付",finance:"商业",partner:"商业",settings:"商业",portal:"双门户",partnerPortal:"双门户"};
+ let h="",lastGrp="";
  MODS.forEach((m,i)=>{if(!allowed(m[0]))return;
-  if(m[0]==="portal")h+='<div class="grp">双门户</div>';
+  if(GRP[m[0]]!==lastGrp){lastGrp=GRP[m[0]];h+=`<div class="grp">${lastGrp}</div>`}
   h+=`<button class="${cur===m[0]?"on":""}" onclick="go('${m[0]}');toggleSide(false)"><span class="ic">${icon(m[0])}</span><span class="nl">${m[1].replace(/^\d+\s/,"")}</span>${cnt[m[0]]?`<span class="cnt">${cnt[m[0]]}</span>`:""}</button>`});
  h+=`<div class="rolebox">当前角色 <b>${esc(r)}</b><br>${esc(ROLES[r])}<br><span style="color:var(--mut)">数据存本机浏览器；正式版切 Supabase 多租户隔离。</span></div>`;
  $("nav").innerHTML=h;const cm=MODS.find(x=>x[0]===cur);if(cm&&$("crumb"))$("crumb").textContent=cm[1].replace(/^\d+\s/,"")}
@@ -498,35 +540,80 @@ function dash(m){
  const remindHtml=reminds.length?`<div class="remind">${reminds.slice(0,12).map(r=>
   `<div class="it ${r.over?"over":""}">${r.html}<button onclick="go('${r.mod}')">去处理</button></div>`).join("")}</div>`
   :'<p class="note">暂无临近续费、逾期任务或待收款，节奏稳。</p>';
- $("main").innerHTML=phead(m)+demoBanner()
- +`<div class="grid">${kpis.map((k,i)=>`<div class="card kpi ${k[3]?"alert":""}"><div class="kic" style="background:${KCOL[i%8][0]};color:${KCOL[i%8][1]}">${icon(["finance","finance","crm","clients","intel","diag","prompt","report"][i]||"dash")}</div><span>${k[0]}</span><b>${k[1]}</b><div class="ctx">${k[2]}</div></div>`).join("")}</div>
- <div class="panel"><h3>⚠ 到期与待办提醒</h3><p class="note">30 天内续费、7 天内到期/逾期任务、待审核内容、待收款，自动汇总。</p>${remindHtml}</div>
- <div class="grid2">
-  <div class="panel" style="margin:0"><h3>销售管道漏斗</h3><p class="note">按阶段条数与预计金额，转化率为与上一阶段条数之比。</p>${funnelHtml}</div>
-  <div class="panel" style="margin:0"><h3>Prompt 提及率 · 按引擎</h3><p class="note">全部客户采样汇总；分客户看去「06 Prompt 监测」筛选。</p>${engHtml}</div>
- </div>
- <div class="grid2" style="margin-top:14px">
-  <div class="panel" style="margin:0"><h3>收入构成（已收款）</h3><p class="note">诊断费是入口，实施费与月费才是利润与续费根基。</p>${donut(incomeByItem())}</div>
-  <div class="panel" style="margin:0"><h3>任务</h3><p class="note">逾期标红；完成状态在编辑里改。</p>
-   <div class="row" style="margin-top:0"><button class="pri sm" onclick="openForm('tasks',-1)">+ 新任务</button></div>${tbl("tasks")}</div>
- </div>
- <p class="note" style="margin-top:16px">闭环：获客 → 诊断 → 成交（诊断费+实施费+月费）→ 交付 → 月度监测续费 → 代理复制。所有数字由各模块数据实时联动，录入即更新。</p>`}
+ const hour=new Date().getHours(),greet=hour<6?"夜深了":hour<12?"上午好":hour<18?"下午好":"晚上好";
+ const activity=DB.log.length?`<div class="timeline">${DB.log.slice(0,8).map(l=>
+  `<div class="ev">${esc(l.a)}<time>${esc(l.t)} · ${esc(l.role)}</time></div>`).join("")}</div>`
+  :'<p class="note">暂无操作记录，新增/编辑后这里自动留痕。</p>';
+ const statCard=(k,i)=>`<div class="card kpi ${k[3]?"alert":""}"><div class="kic" style="background:${KCOL[i%8][0]};color:${KCOL[i%8][1]}">${icon(["finance","finance","crm","prompt"][i]||"dash")}</div><span>${k[0]}</span><b>${k[1]}</b><div class="ctx">${k[2]}</div></div>`;
+ $("main").innerHTML=demoBanner()
+ +`<div class="hello"><div><h2>${greet}，六总</h2><p>${today()} · BAIZE GEO Agency Console ${"v3.0 · 2026-12-23"} · 闭环：获客 → 诊断 → 成交 → 交付 → 续费 → 代理复制</p></div>
+ <div class="qa"><button onclick="go('diag')">+ 录诊断</button><button onclick="go('crm')">+ 加线索</button><button onclick="go('finance')">记收款</button><button onclick="go('report')">出月报</button></div></div>
+ <div class="statgrid">${[kpis[0],kpis[1],kpis[2],kpis[6]].map(statCard).join("")}</div>
+ <div class="ministats">${[kpis[3],kpis[4],kpis[5],kpis[7]].map(k=>`<div class="mini"><span>${k[0]}<br><small>${k[2]}</small></span><b>${k[1]}</b></div>`).join("")}</div>
+ <div class="dashgrid">
+  <div class="dashcol">
+   <div class="panel" style="margin:0"><h3>销售管道漏斗</h3><p class="note">按阶段条数与预计金额，转化率为与上一阶段条数之比。</p>${funnelHtml}</div>
+   <div class="grid2">
+    <div class="panel" style="margin:0"><h3>收入构成（已收款）</h3><p class="note">诊断费是入口，实施费与月费是利润与续费根基。</p>${donut(incomeByItem())}</div>
+    <div class="panel" style="margin:0"><h3>Prompt 提及率 · 按引擎</h3><p class="note">全部客户采样汇总；分客户去 Prompt 监测筛选。</p>${engHtml}</div>
+   </div>
+   <div class="panel" style="margin:0"><h3>任务</h3><p class="note">逾期标红；点行看详情，编辑里改状态。</p>
+    <div class="row" style="margin-top:0"><button class="pri sm" onclick="openForm('tasks',-1)">+ 新任务</button></div>${tbl("tasks")}</div>
+  </div>
+  <div class="dashcol">
+   <div class="panel" style="margin:0"><h3>⚠ 到期与待办提醒</h3><p class="note">续费、逾期任务、待审核、待收款自动汇总。</p>${remindHtml}</div>
+   <div class="panel" style="margin:0"><h3>最近活动</h3>${activity}</div>
+  </div>
+ </div>`}
 /* ============ 通用表格 / 空状态 ============ */
-function tbl(c,acts=true,entries){const fs=F[c];
- const rows=entries||DB[c].map((r,i)=>({r,i}));
- if(!rows.length)return `<div class="empty"><div class="big">○</div><p>${EMPTY_TIP[c]||"暂无数据。"}</p>
-  ${acts?`<button class="pri" onclick="openForm('${c}',-1)">+ 新增第一条</button>`:""}</div>`;
- return `<div class="tblwrap"><table><thead><tr>${fs.map(f=>`<th>${f[1]}</th>`).join("")}${acts?"<th>操作</th>":""}</tr></thead><tbody>`+
- rows.map(({r,i})=>{const over=c==="tasks"&&r.status!=="已完成"&&daysUntil(r.due)!==null&&daysUntil(r.due)<0;
-  return `<tr${over?' style="background:var(--badbg)"':""}>${fs.map(f=>`<td>${cell(c,f,r)}${over&&f[0]==="due"?' '+tag("已逾期"):""}</td>`).join("")}
+const listState={};
+function ls(c){return listState[c]||(listState[c]={q:"",filt:"",page:1})}
+function enumField(c){return F[c].find(f=>f[2]&&f[2].includes("|"))}
+function tbl(c,acts=true,entries){
+ const fs=F[c],st=ls(c),isList=acts&&!entries;
+ let rows=entries||DB[c].map((r,i)=>({r,i}));
+ const totalAll=rows.length;
+ if(isList){
+  const ef=enumField(c);
+  if(ef&&st.filt)rows=rows.filter(({r})=>r[ef[0]]===st.filt);
+  if(st.q)rows=rows.filter(({r})=>Object.values(r).join(" ").includes(st.q));
+ }
+ if(!rows.length)return `<div id="list-${c}"><div class="empty"><div class="big">○</div><p>${isList&&(st.q||st.filt)?"没有符合筛选的记录，换个关键词或清除筛选。":(EMPTY_TIP[c]||"暂无数据。")}</p>
+  ${acts?`<button class="pri" onclick="openForm('${c}',-1)">+ 新增第一条</button>`:""}</div></div>`;
+ const PAGE=10,pages=isList?Math.max(1,Math.ceil(rows.length/PAGE)):1;
+ if(st.page>pages)st.page=pages;
+ const pageRows=isList?rows.slice((st.page-1)*PAGE,st.page*PAGE):rows;
+ const body=`<div class="tblwrap"><table><thead><tr>${fs.map(f=>`<th>${f[1]}</th>`).join("")}${acts?"<th>操作</th>":""}</tr></thead><tbody>`+
+ pageRows.map(({r,i})=>{const over=c==="tasks"&&r.status!=="已完成"&&daysUntil(r.due)!==null&&daysUntil(r.due)<0;
+  return `<tr class="${acts?"clickable":""}" ${acts?`onclick="detailClick(event,'${c}',${i})" title="点开看详情"`:""}${over?' style="background:var(--badbg)"':""}>${fs.map(f=>`<td>${cell(c,f,r)}${over&&f[0]==="due"?' '+tag("已逾期"):""}</td>`).join("")}
   ${acts?`<td class="ops"><button class="sm" onclick="openForm('${c}',${i})">编辑</button> <button class="sm ghost" onclick="delRec('${c}',${i})">删除</button></td>`:""}</tr>`}).join("")
- +"</tbody></table></div>"}
-function toolbar(c,extra){return `<div class="row" style="margin-top:0">
- <button class="pri" onclick="openForm('${c}',-1)">+ 新增</button>
- <input placeholder="搜索本表…" aria-label="搜索" oninput="filterTbl(this)" style="min-width:160px">
- <span class="tag grey">共 ${DB[c].length} 条</span>${extra||""}</div>`}
-function filterTbl(inp){const q=inp.value.trim();
- inp.closest("main").querySelectorAll("tbody tr").forEach(tr=>{tr.style.display=!q||tr.textContent.includes(q)?"":"none"})}
+ +"</tbody></table></div>";
+ const pager=isList&&pages>1?`<div class="pager"><span>共 ${rows.length} 条（全部 ${totalAll}）· 第 ${st.page}/${pages} 页</span>
+  <button ${st.page<=1?"disabled":""} onclick="setPage('${c}',${st.page-1})">上一页</button>
+  <button ${st.page>=pages?"disabled":""} onclick="setPage('${c}',${st.page+1})">下一页</button></div>`:"";
+ return `<div id="list-${c}">${body}${pager}</div>`}
+function refreshList(c){const el=$("list-"+c);if(el)el.outerHTML=tbl(c)}
+function setPage(c,p){ls(c).page=p;refreshList(c)}
+function setFilt(c,v){ls(c).filt=v;ls(c).page=1;render()}
+function setQ(c,v){ls(c).q=v.trim();ls(c).page=1;refreshList(c)}
+function toolbar(c,extra){const st=ls(c),ef=enumField(c);
+ const chips=ef?`<div class="chips"><button class="chip ${!st.filt?"on":""}" onclick="setFilt('${c}','')">全部</button>${
+  ef[2].split("|").map(o=>{const n=DB[c].filter(r=>r[ef[0]]===o).length;
+   return `<button class="chip ${st.filt===o?"on":""}" onclick="setFilt('${c}','${o}')">${o} ${n}</button>`}).join("")}</div>`:"";
+ return `<div class="filterbar">
+ <input placeholder="搜索…" aria-label="搜索" value="${esc(st.q)}" oninput="setQ('${c}',this.value)" style="min-width:150px">
+ ${chips}<span class="sp"></span><span class="tag grey">共 ${DB[c].length} 条</span>${extra||""}
+ <button class="pri" onclick="openForm('${c}',-1)">+ 新增</button></div>`}
+function detailClick(e,c,i){if(e.target.closest("button,a"))return;openDetail(c,i)}
+function openDetail(c,i){const r=DB[c][i];if(!r)return;
+ const title=r.name||r.title||r.client||(MODNAME[c]||c);
+ $("drawer").innerHTML=`<div class="dhead"><h3>${esc(title)}</h3><button class="sm" onclick="closeDetail()">✕ 关闭</button></div>
+ <div class="dbody"><p class="note" style="margin-top:0">${esc(MODNAME[c]||c)} · 详情</p>
+ ${F[c].map(f=>`<div class="drow"><span>${f[1]}</span><b>${cell(c,f,r)}</b></div>`).join("")}</div>
+ <div class="dfoot"><button class="pri" style="flex:1" onclick="closeDetail();openForm('${c}',${i})">编辑</button>
+ <button class="ghost" onclick="closeDetail();delRec('${c}',${i})">删除</button></div>`;
+ $("drawer").classList.add("open");$("dscrim").classList.add("show")}
+function closeDetail(){$("drawer").classList.remove("open");$("dscrim").classList.remove("show")}
 function generic(modId){const m=MODS.find(x=>x[0]===modId),c=m[2];
  let extra="";
  if(modId==="partner"){const earned=sum("partners","earned");
@@ -535,7 +622,7 @@ function generic(modId){const m=MODS.find(x=>x[0]===modId),c=m[2];
    <div class="card kpi"><b>${sum("partners","clients")}</b><span>带来客户数</span><div class="ctx">代理档案汇总</div></div>
    <div class="card kpi"><b>${money(earned)}</b><span>累计佣金</span><div class="ctx">收款时按比例自动计入</div></div></div>`}
  if(modId==="intel"){extra=`<div class="banner"><span>竞品情报的用法：诊断报告里把「竞品被引用、你没被提及」摆出来，就是最有力的成交证据。</span></div>`}
- $("main").innerHTML=phead(m)+demoBanner()+extra+toolbar(c)+`<div id="tbl">${tbl(c)}</div>`}
+ $("main").innerHTML=phead(m)+demoBanner()+extra+toolbar(c)+tbl(c)}
 function clientsPage(m){const soon=DB.clients.map(c=>({c,d:daysUntil(c.renew)}))
   .filter(x=>x.d!==null&&x.d<=30&&x.c.status!=="已结束").sort((a,b)=>a.d-b.d);
  const remind=soon.length?`<div class="panel"><h3>续费提醒（30 天内）</h3><p class="note">提前谈续费，别等到期才想起来。</p>
@@ -788,12 +875,17 @@ function partnerPortal(m){const names=DB.partners.map(p=>p.name);
  <div class="panel"><h3>推荐账单</h3>${invs.length?tbl("invoices",false,invs):'<p class="note">暂无关联账单。财务中心录入账单时填「推荐代理」，这里自动出现。</p>'}</div>`}
 /* ============ 12 系统设置 ============ */
 function settings(m){$("main").innerHTML=phead(m)+demoBanner()
- +`<div class="panel"><h3>角色与权限（7 角色）</h3><p class="note">顶部切换角色即可预览各角色可见范围；正式版为真实登录 + 服务端校验。</p>
+ +`<div class="setgrid"><div class="setnav">
+ <button onclick="document.getElementById('set-role').scrollIntoView({behavior:'smooth'})">角色与权限</button>
+ <button onclick="document.getElementById('set-data').scrollIntoView({behavior:'smooth'})">数据与后端</button>
+ <button onclick="document.getElementById('set-log').scrollIntoView({behavior:'smooth'})">操作审计日志</button>
+ <button onclick="exportData()">导出备份</button></div><div>
+ <div class="panel" id="set-role"><h3>角色与权限（7 角色）</h3><p class="note">顶部切换角色即可预览各角色可见范围；正式版为真实登录 + 服务端校验。</p>
  <div class="tblwrap"><table><thead><tr><th>角色</th><th>职责</th><th>可见模块</th></tr></thead><tbody>
  ${Object.entries(ROLES).map(([k,v])=>`<tr><td><b>${k}</b></td><td>${v}</td>
   <td>${PERM[k]==="*"?"全部 12 模块 + 双门户":PERM[k].map(x=>{const mm=MODS.find(y=>y[0]===x);return mm?mm[1]:x}).join("、")}</td></tr>`).join("")}
  </tbody></table></div></div>
- <div class="panel"><h3>数据与后端</h3>
+ <div class="panel" id="set-data"><h3>数据与后端</h3>
  <p>当前：本机浏览器 localStorage（单人运营/演示），数据只存在这台设备的浏览器里，换设备不互通——请定期「导出备份」。</p>
  <p>正式版：Supabase PostgreSQL 多租户 + RLS 双重隔离，Next.js + Vercel 部署；GEOFlow 负责内容工程、白泽负责商业管理。账号注册与 schema 执行步骤见仓库 <code>business-os/</code> 目录（注册 Supabase + Vercel 后切换数据层，界面与字段不变）。</p>
  <div class="row">
@@ -804,7 +896,7 @@ function settings(m){$("main").innerHTML=phead(m)+demoBanner()
   <button class="ghost" onclick="if(confirm('清空全部数据？此操作不可恢复，建议先导出备份')){COLLS.forEach(k=>DB[k]=[]);DB.log=[];save();nav();render();toast('已清空')}">清空全部数据</button>
  </div>
  <p class="note">各集合条数：${COLLS.map(c=>MODNAME[c]+" "+DB[c].length).join(" · ")}</p></div>
- <div class="panel"><h3>操作审计日志</h3>
+ <div class="panel" id="set-log"><h3>操作审计日志</h3>
  ${DB.log.length?`<div class="remind">${DB.log.slice(0,30).map(l=>`<div class="it"><span>${esc(l.a)}</span><span class="note">${esc(l.t)} · ${esc(l.role)}</span></div>`).join("")}</div>`:'<p class="note">暂无操作记录。</p>'}
  </div>`}
 /* ============ CRUD 表单 ============ */
