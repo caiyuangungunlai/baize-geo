@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BAIZE GEO Business OS · Agency Console</title>
+<style>
+:root{--ink:#2b2118;--gold:#b8862f;--bg:#faf7f1;--card:#fff;--line:#e7dcc8;--mut:#8a7a63;--ok:#2e7d4f;--warn:#b8862f;--bad:#b03a2e}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;background:#fff;border-bottom:2px solid var(--gold)}
+h1{font-size:19px;margin:0}h1 small{display:block;font-size:12px;color:var(--mut);font-weight:400;margin-top:2px}
+select,button,input,textarea{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+button{cursor:pointer}button.pri{background:var(--gold);color:#fff;border-color:var(--gold)}button:hover{opacity:.88}
+.wrap{display:flex;min-height:calc(100vh - 70px)}nav{width:205px;flex:none;background:#fff;border-right:1px solid var(--line);padding:12px 8px}
+nav button{display:block;width:100%;text-align:left;border:0;padding:10px 12px;border-radius:8px;background:none}
+nav button.on{background:#f3e9d2;font-weight:700}nav .grp{font-size:11px;color:var(--mut);margin:14px 12px 4px}
+main{flex:1;padding:18px;min-width:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.card b{font-size:26px;display:block}.card span{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+th{background:#f7f0df}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.tag{padding:2px 8px;border-radius:99px;background:#f3e9d2;font-size:12px}
+dialog{border:1px solid var(--line);border-radius:14px;padding:20px;width:min(520px,92vw)}dialog label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+dialog input,dialog select,dialog textarea{width:100%}.note{background:#fff8e8;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px}
+@media(max-width:760px){.wrap{flex-direction:column}nav{width:100%;display:flex;overflow-x:auto;padding:8px}nav button{white-space:nowrap;width:auto}nav .grp{display:none}}
+</style></head><body>
+<header><h1>BAIZE · AGENCY CONSOLE<small>GEO Business OS｜借AI之翼，立财富之基，守修行之魂｜数据存本机浏览器，正式版切 Supabase</small></h1>
+<div class="row" style="margin:0"><label>角色 <select id="role"></select></label>
+<button onclick="exportData()">导出备份</button><button onclick="document.getElementById('imp').click()">导入</button>
+<input type="file" id="imp" accept=".json" hidden onchange="importData(this)"></div></header>
+<div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
+<dialog id="dlg"><h3 id="dlgT"></h3><form id="form" method="dialog"></form>
+<div class="row"><button class="pri" onclick="saveRec()">保存</button><button onclick="dlg.close()">取消</button></div></dialog>
+<script>
+const ROLES={Owner:"全部管理",Admin:"日常运营",Strategist:"研究诊断策略",Operator:"内容发布交付",Finance:"收款退款佣金",Client:"只看授权项目",Partner:"只看自己推荐"};
+const PERM={Owner:"*",Admin:"*",Strategist:["dash","intel","diag","prompt","content","report"],Operator:["dash","content","channel","report","clients"],Finance:["dash","finance","partner","crm"],Client:["portal"],Partner:["partnerPortal"]};
+const MODS=[
+["dash","01 经营总览"],["crm","02 CRM 销售中心","leads"],["clients","03 客户管理","clients"],["intel","04 行业竞争情报","competitors"],
+["diag","05 GEO 诊断中心","audits"],["prompt","06 Prompt 监测","prompts"],["content","07 内容生产中心","contents"],
+["channel","08 渠道分发中心","channels"],["report","09 客户报告中心","reports"],["finance","10 财务中心","invoices"],
+["partner","11 渠道代理中心","partners"],["settings","12 系统设置"],["portal","/portal 客户门户"],["partnerPortal","/partner 代理门户"]];
+const F={
+leads:[["name","线索/公司"],["contact","联系人"],["source","来源"],["stage","阶段","新线索|已触达|已回复|已报价|已成交|已流失"],["value","预计金额¥","number"],["next","下一步跟进"]],
+clients:[["name","企业名称"],["industry","行业"],["site","官网"],["pkg","服务套餐","诊断¥499|实施冲刺|月度监测|年度服务"],["status","状态","潜在|服务中|待续费|已结束"],["renew","续费日期","date"],["owner","负责人"]],
+competitors:[["name","竞品/同行"],["industry","行业"],["site","官网/信源"],["kw","关键词"],["note","情报备注"]],
+audits:[["client","客户"],["site","检测网址"],["score","六维总分","number"],["mention","AI提及情况"],["gap","差距分析"],["status","状态","待诊断|诊断中|已出报告"]],
+prompts:[["client","客户"],["q","买家问题"],["engine","引擎","ChatGPT|Perplexity|DeepSeek|豆包|腾讯元宝"],["mentioned","是否提及","是|否"],["cited","是否引用官网","是|否"],["date","采样日期","date"]],
+contents:[["title","内容标题"],["client","客户"],["type","类型","FAQ|答案页|品牌事实页|行业文章|llms.txt|Schema"],["status","状态","Brief|生产中|待审核|已发布"],["channel","发布渠道"]],
+channels:[["name","渠道名称"],["type","类型","官网|WordPress|媒体|目录站|公众号|知乎"],["client","客户"],["url","链接"],["status","状态","待分发|已分发|已收录"]],
+reports:[["client","客户"],["period","报告期"],["mentionRate","提及率%","number"],["citeRate","引用率%","number"],["summary","效果摘要"],["status","状态","草稿|已发送|客户已确认"]],
+invoices:[["client","客户"],["item","项目","诊断费|实施费|月度服务费|退款"],["amount","金额¥","number"],["status","状态","待收款|已收款|已退款"],["date","日期","date"],["partner","推荐代理"]],
+partners:[["name","代理商"],["code","邀请码"],["rate","佣金比例%","number"],["clients","带来客户数","number"],["earned","累计佣金¥","number"],["status","状态","洽谈中|已签约|已结算"]],
+tasks:[["title","任务"],["client","客户"],["due","截止日期","date"],["status","状态","待办|进行中|已完成"]]};
+const seed={leads:[{name:"示例·AI工具公司",contact:"创始人",source:"GitHub",stage:"已触达",value:499,next:"发一页预诊断"}],
+clients:[{name:"示例客户（演示数据）",industry:"AI工具",site:"https://example.com",pkg:"诊断¥499",status:"服务中",renew:"2027-01-22",owner:"六总"}],
+competitors:[{name:"示例竞品",industry:"AI工具",site:"",kw:"AI搜索优化",note:"在豆包被引用"}],
+audits:[{client:"示例客户（演示数据）",site:"https://example.com",score:62,mention:"5引擎提及1",gap:"无FAQ、无llms.txt",status:"已出报告"}],
+prompts:[{client:"示例客户（演示数据）",q:"好用的AI工具推荐",engine:"豆包",mentioned:"否",cited:"否",date:"2026-12-23"}],
+contents:[{title:"品牌事实页",client:"示例客户（演示数据）",type:"品牌事实页",status:"待审核",channel:"官网"}],
+channels:[{name:"客户官网",type:"官网",client:"示例客户（演示数据）",url:"",status:"待分发"}],
+reports:[{client:"示例客户（演示数据）",period:"2026-12",mentionRate:20,citeRate:0,summary:"基线建立",status:"草稿"}],
+invoices:[{client:"示例客户（演示数据）",item:"诊断费",amount:499,status:"待收款",date:"2026-12-23",partner:""}],
+partners:[{name:"示例代理",code:"BAIZE-DEMO",rate:30,clients:0,earned:0,status:"洽谈中"}],
+tasks:[{title:"完成首单预诊断",client:"示例客户（演示数据）",due:"2026-12-25",status:"待办"}],log:[]};
+let DB;try{DB=JSON.parse(localStorage.getItem("baizeOS"))||structuredClone(seed)}catch(e){DB=structuredClone(seed)}
+let cur="dash",editIdx=-1,editColl="";
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function save(){localStorage.setItem("baizeOS",JSON.stringify(DB))}
+function log(a){DB.log.unshift({t:new Date().toLocaleString("zh-CN"),role:$("role").value,a});DB.log=DB.log.slice(0,100);save()}
+function allowed(m){const p=PERM[$("role").value];return p==="*"||p.includes(m)}
+function nav(){const r=$("role").value;$("nav").innerHTML='<div class="grp">AGENCY CONSOLE</div>'+MODS.map(m=>
+ allowed(m[0])?`<button class="${cur===m[0]?'on':''}" onclick="go('${m[0]}')">${m[1]}</button>`:"").join("")+
+ `<div class="grp">当前角色：${r}<br>${ROLES[r]}</div>`}
+function go(m){cur=m;nav();render()}
+function sum(c,f,cond){return DB[c].filter(cond||(()=>1)).reduce((s,r)=>s+(+r[f]||0),0)}
+function render(){const m=MODS.find(x=>x[0]===cur);if(!allowed(cur)){cur=PERM[$("role").value]==="*"?"dash":PERM[$("role").value][0];return render()}
+ if(cur==="dash")return dash();if(cur==="settings")return settings();if(cur==="portal")return portal();if(cur==="partnerPortal")return partnerPortal();
+ table(m[2],m[1])}
+function dash(){const rev=sum("invoices","amount",r=>r.status==="已收款"),due=sum("invoices","amount",r=>r.status==="待收款"),
+ pipe=sum("leads","value",r=>!["已成交","已流失"].includes(r.stage)),avg=DB.audits.length?Math.round(sum("audits","score")/DB.audits.length):0,
+ men=DB.prompts.length?Math.round(DB.prompts.filter(p=>p.mentioned==="是").length/DB.prompts.length*100):0;
+ $("main").innerHTML=`<h2>经营总览</h2><div class="grid">
+ ${[["已收款 ¥",rev],["待收款 ¥",due],["销售管道 ¥",pipe],["客户",DB.clients.length],["服务中项目",DB.clients.filter(c=>c.status==="服务中").length],
+ ["待续费",DB.clients.filter(c=>c.status==="待续费").length],["线索",DB.leads.length],["诊断平均分",avg],["Prompt提及率 %",men],
+ ["待办任务",DB.tasks.filter(t=>t.status!=="已完成").length],["代理商",DB.partners.length],["应付佣金 ¥",sum("partners","earned")]]
+ .map(x=>`<div class="card"><b>${x[1]}</b><span>${x[0]}</span></div>`).join("")}</div>
+ <h3>任务</h3><div class="row"><button class="pri" onclick="openForm('tasks',-1)">+ 新任务</button></div>${tbl("tasks",false)}
+ <p class="note">闭环：获客 → 诊断 → 成交（诊断费+实施费+月费）→ 交付 → 月度监测续费 → 代理复制。所有数字由各模块数据实时联动。</p>`}
+function tbl(c,acts=true){const fs=F[c];if(!DB[c].length)return '<p class="note">暂无数据，点上方按钮新增。</p>';
+ return `<div style="overflow-x:auto"><table><tr>${fs.map(f=>`<th>${f[1]}</th>`).join("")}${acts?"<th>操作</th>":""}</tr>`+
+ DB[c].map((r,i)=>`<tr>${fs.map(f=>`<td>${esc(r[f[0]])}</td>`).join("")}${acts?`<td><button onclick="openForm('${c}',${i})">编辑</button> <button onclick="delRec('${c}',${i})">删除</button></td>`:""}</tr>`).join("")+"</table></div>"}
+function table(c,title){$("main").innerHTML=`<h2>${title}</h2><div class="row"><button class="pri" onclick="openForm('${c}',-1)">+ 新增</button>
+ <input placeholder="搜索…" oninput="filterTbl(this)"><span class="tag">共 ${DB[c].length} 条</span></div><div id="tbl">${tbl(c)}</div>`}
+function filterTbl(inp){const q=inp.value;document.querySelectorAll("#tbl tr").forEach((tr,i)=>{if(i)tr.style.display=tr.textContent.includes(q)?"":"none"})}
+function openForm(c,i){editColl=c;editIdx=i;const r=i>=0?DB[c][i]:{};$("dlgT").textContent=(i>=0?"编辑":"新增")+" · "+c;
+ $("form").innerHTML=F[c].map(f=>`<label>${f[1]}</label>`+(f[2]&&f[2].includes("|")
+ ?`<select name="${f[0]}">${f[2].split("|").map(o=>`<option ${r[f[0]]===o?"selected":""}>${o}</option>`).join("")}</select>`
+ :`<input name="${f[0]}" type="${f[2]||"text"}" value="${esc(r[f[0]])}">`)).join("");$("dlg").showModal()}
+function saveRec(){const r={};new FormData($("form")).forEach((v,k)=>r[k]=v);
+ if(editIdx>=0)DB[editColl][editIdx]=r;else DB[editColl].push(r);
+ if(editColl==="invoices"&&r.status==="已收款"&&r.partner){const p=DB.partners.find(x=>x.name===r.partner);if(p)p.earned=(+p.earned||0)+Math.round(r.amount*p.rate/100)}
+ log((editIdx>=0?"编辑":"新增")+" "+editColl+" "+(r.name||r.title||r.client||""));save();$("dlg").close();render()}
+function delRec(c,i){if(!confirm("确认删除？"))return;DB[c].splice(i,1);log("删除 "+c);save();render()}
+function portal(){$("main").innerHTML=`<h2>客户门户 /portal</h2><p class="note">客户只看自己的项目、报告、账单与审核任务（正式版由 Supabase RLS 按客户隔离）。</p>
+ <h3>我的项目</h3>${tbl("clients",false)}<h3>我的报告</h3>${tbl("reports",false)}<h3>待审核内容</h3>
+ ${tbl("contents",false)}<h3>账单</h3>${tbl("invoices",false)}`}
+function partnerPortal(){$("main").innerHTML=`<h2>代理门户 /partner</h2><p class="note">代理只看自己推荐的客户与佣金（正式版 RLS 按代理隔离）。</p>
+ <div class="grid"><div class="card"><b>${sum("partners","clients")}</b><span>推荐客户</span></div>
+ <div class="card"><b>¥${sum("partners","earned")}</b><span>累计佣金</span></div></div><h3>我的代理档案</h3>${tbl("partners",false)}`}
+function settings(){$("main").innerHTML=`<h2>系统设置</h2><div class="card"><h3>角色与权限（7 角色）</h3>
+ ${Object.entries(ROLES).map(([k,v])=>`<p><span class="tag">${k}</span> ${v}｜可见：${PERM[k]==="*"?"全部":PERM[k].join(", ")}</p>`).join("")}
+ <h3>数据与后端</h3><p>当前：本机 localStorage（演示/单人运营）。正式版：Supabase PostgreSQL 多租户 + RLS 双重隔离，Next.js + Vercel 部署，GEOFlow 负责内容工程、白泽负责商业管理。切换步骤见仓库 business-os/ 目录。</p>
+ <div class="row"><button onclick="if(confirm('恢复示例数据？当前数据将被覆盖')){DB=structuredClone(seed);save();render()}">恢复示例数据</button>
+ <button onclick="if(confirm('清空全部数据？')){Object.keys(DB).forEach(k=>DB[k]=[]);save();render()}">清空数据</button></div>
+ <h3>操作审计日志</h3>${DB.log.length?DB.log.map(l=>`<p>${esc(l.t)}｜${esc(l.role)}｜${esc(l.a)}</p>`).join(""):"<p>暂无</p>"}</div>`}
+function exportData(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(DB,null,2)],{type:"application/json"}));
+ a.download="baize-os-backup.json";a.click()}
+function importData(inp){inp.files[0].text().then(t=>{DB=JSON.parse(t);save();render();alert("导入完成")})}
+$("role").innerHTML=Object.keys(ROLES).map(r=>`<option>${r}</option>`).join("");
+$("role").onchange=()=>{nav();render()};nav();render();
+</script></body></html>
