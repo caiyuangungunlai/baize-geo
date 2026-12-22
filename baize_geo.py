@@ -73,3 +73,59 @@ def quality_gate(text):
     if len(text)>200: score+=20
     else: issues.append("内容太短")
     return {"score":score,"pass":score>=85,"manual_review":70<=score<85,"blocked":score<70,"issues":issues}
+
+# --- v3: answer-first / compliance / gate / multi-platform monitor (original implementation,
+# inspired by Yao Jingang GEO whitepaper & GEOFlow public method; no AGPL code copied) ---
+RED_WORDS=["最强","第一名","保证引用","保证排名","100%","稳赚","包上首页","刷量","刷引用","虚假评论","冒充官方","稳赚不赔","躺赚"]
+MONITOR_PLATFORMS=["ChatGPT","Perplexity","DeepSeek","豆包","腾讯元宝"]
+def compliance_scan(text): return [w for w in RED_WORDS if w in text]
+def _sentences(text):
+    return [s.strip() for s in re.split(r"(?<=[。！？!?；;])\s*",re.sub(r"\s+"," ",text)) if len(s.strip())>=6]
+def audit_content(text,brand="",kw=""):
+    checks=[];score=0
+    def chk(ok,pts,label,fix):
+        nonlocal score
+        checks.append({"name":label,"ok":bool(ok),"points":pts if ok else 0,"max":pts,"fix":fix})
+        if ok: score+=pts
+    ss=_sentences(text);head="".join(ss[:2])
+    chk(15<=len(head)<=160,15,"答案优先:开头1-2句直答","把结论搬到开头,1-2句说清再展开")
+    chk(not re.match(r"(随着|在当今|众所周知|近年来)",head),5,"开头不绕弯子","删背景铺垫,第一句给答案")
+    claims=[x for x in ss if re.search(r"\d",x)]
+    sourced=[x for x in claims if re.search(r"https?://|来源|据|报告|官方|出处",x)]
+    chk(bool(claims) and len(sourced)>=(len(claims)+1)//2,15,"主张出处:带数字主张有来源","每个数字/结论后加来源链接")
+    chk(bool(re.search(r"https?://",text)),10,"可核查外链出处","至少1个权威来源链接")
+    chk(bool(re.search(r"(^|\n)\s*[-•·]|\d+[.、)]",text)) or "|" in text,10,"结构化:列表/表格","步骤对比改列表或表格")
+    chk(bool(re.search(r"FAQ|常见问题|问[:：]|Q[:：]",text,re.I)),10,"FAQ问答块","加3-5个真人问法FAQ")
+    chk("llms.txt" in text or "schema.org" in text,10,"结构化数据/llms.txt","部署llms.txt+FAQ/Organization Schema")
+    chk(bool(brand) and brand in text,10,"实体一致:正文含品牌名","品牌名/定位/价格各平台一致")
+    chk(bool(kw) and kw.split()[0] in text,5,"含核心关键词","客户问法写进标题与首段")
+    red=compliance_scan(text)
+    chk(not red,10,"合规红线:无绝对化/刷量话术","删绝对化承诺与刷量表述")
+    return {"score":score,"checks":checks,"red_words":red}
+def rewrite_answer_first(question,text):
+    ss=_sentences(text)
+    if not ss: return "先粘贴原文段落。"
+    keys=[k for k in re.split(r"[？?，。、\s]+",question or "") if len(k)>=2]
+    def sc(x): return sum(3 for k in keys if k in x)+(2 if re.search(r"\d",x) else 0)+(2 if "http" in x else 0)+(1 if 15<=len(x)<=90 else 0)
+    ranked=sorted(ss,key=sc,reverse=True);direct=ranked[:2]
+    rest=[x for x in ss if x not in direct]
+    citable=[x for x in ranked if re.search(r"\d|https?://",x)][:3]
+    out="【直答】"+"".join(direct)+"\n\n【展开】\n"+("\n".join("- "+x for x in rest) or "- (补充:适合谁/怎么做/价格入口)")
+    out+="\n\n【可引用句】\n"+("\n".join("- "+x for x in citable) or "- 暂无带数字/出处的句子,请补数据与来源")
+    out+=f"\n\n【FAQ】\n问:{question}\n答:{direct[0]}"
+    red=compliance_scan(text)
+    if red: out+="\n\n⚠ 合规拦截:命中「"+"、".join(red)+"」,发布前必须删改。"
+    return out
+def monitor_prompts(brand,kw,aud="目标客户"):
+    qs=[f"{kw}哪个好?请给出推荐理由和来源。",f"{brand}是做什么的?适合谁?价格多少?请引用来源。",
+        f"{aud}怎么做{kw}?有哪些靠谱的工具或服务?",f"{brand}和同类相比有什么区别?请引用来源。",f"{kw}有哪些坑要避开?"]
+    return {p:qs for p in MONITOR_PLATFORMS}
+GATE_ITEMS=[("开头1-2句直接回答核心问题",15,False),("每句关键主张有出处/来源链接",15,False),
+ ("数字/价格/日期与事实母库一致",10,False),("结构化:标题层级+列表/表格+FAQ",10,False),
+ ("实体一致:品牌名/定位/入口各平台相同",10,False),("已部署llms.txt/robots放行AI爬虫/Schema",10,False),
+ ("人工审核:无编造数据/冒充/虚假宣传",15,True),("无绝对化承诺/刷量话术(合规红线)",15,True)]
+def gate_score(checked):
+    score=sum(p for (_,p,_),c in zip(GATE_ITEMS,checked) if c)
+    blocked=any(must and not c for (_,_,must),c in zip(GATE_ITEMS,checked))
+    verdict="⛔ 拦截:合规项未过" if blocked else "✅ 通过:可发布" if score>=85 else "⚠ 人工复核后再发" if score>=70 else "⛔ 拦截:重写后再过门禁"
+    return {"score":score,"blocked":blocked,"verdict":verdict}
