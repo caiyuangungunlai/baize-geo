@@ -15,7 +15,7 @@ pre{background:#f7f2e4;border:1px solid #e8dfc9;border-radius:10px;padding:14px;
 .big{font-size:22px;color:#8a6d1f;font-weight:700}a{color:#8a6d1f}.note{font-size:13px;color:#8a8172}
 .score{font-size:34px;font-weight:800;color:#8a6d1f}.bad{color:#b03a2e;font-weight:700}.ok{color:#2e7d4f;font-weight:700}
 .gate label{display:flex;gap:8px;align-items:flex-start;color:#2b2620;font-size:15px;margin:8px 0}.gate input{width:auto;margin-top:5px}
-</style></head><body><div class="wrap">
+</style></head><body><div class="wrap"><p style="text-align:right;margin:0"><a href="#baize-admin" style="font-weight:700">白泽后台 →</a></p>
 <header><h1>BAIZE GEO｜白泽生成式引擎优化</h1><div class="slogan">借AI之翼，立财富之基，守修行之魂</div>
 <p class="sub">GEO 的目标不是排名，是 AI 答案里有没有提到、引用你。内容要清晰、结构化、可抽取、有据可查：开头直答、每句主张有出处。</p></header>
 
@@ -141,4 +141,104 @@ document.getElementById('gateList').innerHTML=GATE.map(function(g,i){return '<la
 function cp(id){navigator.clipboard.writeText(document.getElementById(id).innerText).then(function(){alert('已复制')})}
 function dl(name,id){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([document.getElementById(id).innerText],{type:'text/plain;charset=utf-8'}));a.download=name;a.click()}
 if(typeof module!=="undefined")module.exports={auditContent:auditContent,rewriteAnswerFirst:rewriteAnswerFirst,monitorPrompts:monitorPrompts,gateScore:gateScore,complianceScan:complianceScan};
-</script></body></html>
+</script><section id="baize-admin" style="max-width:860px;margin:24px auto;padding:0 16px;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#2B2620">
+<style>
+#baize-admin .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin-bottom:14px}
+#baize-admin .card{background:#fff;border:1px solid #e5d9bd;border-radius:12px;padding:12px}
+#baize-admin .card b{display:block;font-size:24px;color:#B28D3E}
+#baize-admin .card span{font-size:12px;color:#8a7a5c}
+#baize-admin .box{background:#fff;border:1px solid #e5d9bd;border-radius:14px;padding:14px;margin-bottom:14px}
+#baize-admin h2{font-size:16px;margin:0 0 10px}
+#baize-admin input,#baize-admin select,#baize-admin textarea{width:100%;padding:10px;border:1px solid #d8c9a3;border-radius:8px;margin:4px 0 8px;font-size:15px;background:#fffdf7;box-sizing:border-box}
+#baize-admin button{background:#B28D3E;color:#fff;border:0;border-radius:8px;padding:11px 16px;font-size:15px;width:100%;margin:2px 0}
+#baize-admin button.ghost{background:#fff;color:#B28D3E;border:1px solid #B28D3E}
+#baize-admin table{width:100%;border-collapse:collapse;font-size:13px}
+#baize-admin th,#baize-admin td{border-bottom:1px solid #eee3c8;padding:6px 4px;text-align:left;word-break:break-all}
+#baize-admin .out{background:#2B2620;color:#f5e9c9;border-radius:10px;padding:12px;font-size:13px;white-space:pre-wrap;word-break:break-all;display:none;margin-top:8px}
+#baize-admin .note{font-size:12px;color:#8a7a5c;line-height:1.6}
+</style>
+<h1 style="font-size:24px">白泽后台 · 客户/授权/分销/佣金</h1>
+<p class="note">数据存在这台手机浏览器里，建单、发授权码、验码、看佣金都能直接操作。收款走爱发电 afdian.com/a/opcbaize，备注填订单号。</p>
+<div class="cards" id="adm_cards"></div>
+<div class="box"><h2>① 新建订单</h2>
+<input id="adm_o_customer" placeholder="客户名（必填）">
+<select id="adm_o_plan"><option value="pro">Pro ¥99/月 · 1品牌</option><option value="growth">Growth ¥299/月 · 3品牌白标</option><option value="agency">Agency ¥999/月 · 10品牌可转售</option><option value="reseller">分销合伙人 ¥2999/月 · 25品牌</option><option value="free">免费版 ¥0</option></select>
+<input id="adm_o_reseller" placeholder="分销商名（没有可空，佣金默认30%）">
+<button onclick="admCreateOrder()">建单</button><div class="out" id="adm_out_order"></div></div>
+<div class="box"><h2>② 核验付款 → 开通发授权码</h2>
+<input id="adm_c_order" placeholder="订单号 BZGEO-XXXXXXXX">
+<input id="adm_c_days" type="number" value="30">
+<button onclick="admConfirmOrder()">开通并发授权码</button><div class="out" id="adm_out_confirm"></div></div>
+<div class="box"><h2>③ 验授权码</h2>
+<textarea id="adm_v_code" rows="3" placeholder="粘贴授权码 BAIZE-..."></textarea>
+<button onclick="admVerifyCode()">验码</button><div class="out" id="adm_out_verify"></div>
+<p class="note">本页发的码在本页验（签名密钥只存这台手机，不公开）。正式客户码由真后台发。</p></div>
+<div class="box"><h2>④ 加客户 / 加分销商</h2>
+<input id="adm_cu_name" placeholder="客户名"><input id="adm_cu_contact" placeholder="联系方式">
+<button onclick="admAddCustomer()">加客户</button>
+<input id="adm_re_name" placeholder="分销商名"><input id="adm_re_contact" placeholder="联系方式">
+<input id="adm_re_rate" type="number" step="0.01" value="0.30">
+<button onclick="admAddReseller()">加分销商</button><div class="out" id="adm_out_people"></div></div>
+<div class="box"><h2>订单</h2><div id="adm_t_orders"></div></div>
+<div class="box"><h2>授权</h2><div id="adm_t_licenses"></div></div>
+<div class="box"><h2>客户</h2><div id="adm_t_customers"></div></div>
+<div class="box"><h2>分销商与佣金</h2><div id="adm_t_resellers"></div></div>
+<div class="box"><h2>数据备份 / 恢复</h2>
+<button class="ghost" onclick="admExport()">导出全部数据</button>
+<textarea id="adm_io" rows="4" placeholder="导出内容在这里；恢复时粘贴备份"></textarea>
+<button class="ghost" onclick="admImport()">恢复数据</button>
+<button class="ghost" onclick="admClear()">清空数据</button></div>
+</section>
+<script>
+var ADM_KEY='baize_admin_v1';
+var ADM_PLANS={free:{price:0,label:'免费版'},pro:{price:99,label:'Pro'},growth:{price:299,label:'Growth'},agency:{price:999,label:'Agency'},reseller:{price:2999,label:'分销合伙人'}};
+function admLoad(){try{return JSON.parse(localStorage.getItem(ADM_KEY))||{customers:[],licenses:[],resellers:[],orders:[]}}catch(e){return{customers:[],licenses:[],resellers:[],orders:[]}}}
+function admSave(d){localStorage.setItem(ADM_KEY,JSON.stringify(d))}
+function admSecret(){var s=localStorage.getItem(ADM_KEY+'_secret');if(!s){s=[].map.call(crypto.getRandomValues(new Uint8Array(24)),function(b){return b.toString(16).padStart(2,'0')}).join('');localStorage.setItem(ADM_KEY+'_secret',s)}return s}
+async function admSign(payload){var enc=new TextEncoder();var k=await crypto.subtle.importKey('raw',enc.encode(admSecret()),{name:'HMAC',hash:'SHA-256'},false,['sign']);var sig=await crypto.subtle.sign('HMAC',k,enc.encode(payload));return [].map.call(new Uint8Array(sig),function(b){return b.toString(16).padStart(2,'0')}).join('').slice(0,16).toUpperCase()}
+function admB64u(s){return btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function admUnb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return decodeURIComponent(escape(atob(s)))}
+async function admIssue(plan,customer,days){var raw=admB64u(JSON.stringify({plan:plan,customer:customer,exp:Math.floor(Date.now()/1000)+days*86400}));return 'BAIZE-'+plan.toUpperCase()+'-'+raw+'.'+await admSign(raw)}
+function admShow(id,t){var el=document.getElementById(id);el.style.display='block';el.textContent=t}
+function admVal(id){return document.getElementById(id).value.trim()}
+function admCreateOrder(){var customer=admVal('adm_o_customer'),plan=document.getElementById('adm_o_plan').value,reseller=admVal('adm_o_reseller');
+ if(!customer)return admShow('adm_out_order','先填客户名');
+ var d=admLoad(),rate=0.30,r=d.resellers.filter(function(x){return x.name===reseller})[0];if(r)rate=r.rate;
+ var amount=ADM_PLANS[plan].price,commission=reseller?Math.round(amount*rate*100)/100:0;
+ var order_no='BZGEO-'+[].map.call(crypto.getRandomValues(new Uint8Array(4)),function(b){return b.toString(16).padStart(2,'0')}).join('').toUpperCase();
+ d.orders.unshift({order_no:order_no,customer:customer,plan:plan,amount:amount,reseller:reseller,commission:commission,status:'pending',created:Date.now()});
+ admSave(d);admRender();document.getElementById('adm_c_order').value=order_no;
+ admShow('adm_out_order','订单号：'+order_no+'\n客户：'+customer+' 档位：'+ADM_PLANS[plan].label+' ¥'+amount+(reseller?'\n分销商：'+reseller+' 佣金：¥'+commission:'')+'\n付款 afdian.com/a/opcbaize 备注填 '+order_no+'，截图核验后到②开通。')}
+async function admConfirmOrder(){var no=admVal('adm_c_order'),days=parseInt(admVal('adm_c_days'))||30,d=admLoad();
+ var o=d.orders.filter(function(x){return x.order_no===no})[0];
+ if(!o)return admShow('adm_out_confirm','订单不存在，先到①建单');
+ if(o.status==='paid')return admShow('adm_out_confirm','这单已开通，不能重复发码');
+ var code=await admIssue(o.plan,o.customer,days);o.status='paid';o.paid_at=Date.now();
+ d.licenses.unshift({customer:o.customer,plan:o.plan,code:code,days:days,exp:Date.now()+days*86400000,status:'active'});
+ admSave(d);admRender();
+ admShow('adm_out_confirm','开通成功 ✅\n客户：'+o.customer+' 档位：'+ADM_PLANS[o.plan].label+' '+days+'天\n授权码（复制发客户）：\n'+code)}
+async function admVerifyCode(){var code=admVal('adm_v_code');
+ try{var m=code.match(/^BAIZE-([A-Z]+)-(.+)\.([0-9A-F]{16})$/);if(!m)throw 0;
+  if(await admSign(m[2])!==m[3])return admShow('adm_out_verify','❌ 签名不对：不是本后台发的码，或码被改过');
+  var p=JSON.parse(admUnb64u(m[2])),left=Math.ceil((p.exp*1000-Date.now())/86400000);
+  admShow('adm_out_verify',(left>0?'✅ 有效授权':'❌ 已过期')+'\n客户：'+p.customer+'\n档位：'+(ADM_PLANS[p.plan]?ADM_PLANS[p.plan].label:p.plan)+'\n到期：'+new Date(p.exp*1000).toLocaleDateString()+'（剩 '+left+' 天）');
+ }catch(e){admShow('adm_out_verify','❌ 码格式不对，检查是否复制完整')}}
+function admAddCustomer(){var name=admVal('adm_cu_name');if(!name)return admShow('adm_out_people','先填客户名');var d=admLoad();d.customers.unshift({name:name,contact:admVal('adm_cu_contact'),created:Date.now()});admSave(d);admRender();admShow('adm_out_people','客户已加：'+name)}
+function admAddReseller(){var name=admVal('adm_re_name');if(!name)return admShow('adm_out_people','先填分销商名');var rate=parseFloat(admVal('adm_re_rate'))||0.30;var d=admLoad();d.resellers.unshift({name:name,contact:admVal('adm_re_contact'),rate:rate,created:Date.now()});admSave(d);admRender();admShow('adm_out_people','分销商已加：'+name+' 佣金率 '+(rate*100)+'%')}
+function admExport(){document.getElementById('adm_io').value=localStorage.getItem(ADM_KEY)||'{}';admShow('adm_out_people','已导出到框里，复制保存')}
+function admImport(){try{var d=JSON.parse(admVal('adm_io'));if(!d.orders)throw 0;admSave(d);admRender();admShow('adm_out_people','恢复成功')}catch(e){admShow('adm_out_people','恢复失败：不是有效备份')}}
+function admClear(){if(confirm('清空本页全部数据？')){localStorage.removeItem(ADM_KEY);admRender();admShow('adm_out_people','已清空')}}
+function admEsc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function admTable(rows,cols){if(!rows.length)return '<p class="note">暂无</p>';return '<table><tr>'+cols.map(function(c){return '<th>'+c[1]+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+cols.map(function(c){return '<td>'+admEsc(c[2]?c[2](r):r[c[0]])+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+function admRender(){var d=admLoad(),paid=d.orders.filter(function(o){return o.status==='paid'});
+ var rev=paid.reduce(function(s,o){return s+o.amount},0),comm=Math.round(paid.reduce(function(s,o){return s+o.commission},0)*100)/100;
+ var cards=[['客户',d.customers.length],['有效授权',d.licenses.filter(function(l){return l.status==='active'&&l.exp>Date.now()}).length],['分销商',d.resellers.length],['待付款订单',d.orders.filter(function(o){return o.status==='pending'}).length],['已付款订单',paid.length],['已核验收入¥',rev],['应付佣金¥',comm]];
+ document.getElementById('adm_cards').innerHTML=cards.map(function(c){return '<div class="card"><b>'+c[1]+'</b><span>'+c[0]+'</span></div>'}).join('');
+ document.getElementById('adm_t_orders').innerHTML=admTable(d.orders,[['order_no','订单号'],['customer','客户'],['plan','档位',function(r){return ADM_PLANS[r.plan].label}],['amount','¥'],['reseller','分销商'],['commission','佣金¥'],['status','状态',function(r){return r.status==='paid'?'已开通':'待付款'}]]);
+ document.getElementById('adm_t_licenses').innerHTML=admTable(d.licenses,[['customer','客户'],['plan','档位',function(r){return ADM_PLANS[r.plan].label}],['days','天数'],['exp','到期',function(r){return new Date(r.exp).toLocaleDateString()}],['code','授权码']]);
+ document.getElementById('adm_t_customers').innerHTML=admTable(d.customers,[['name','客户'],['contact','联系']]);
+ document.getElementById('adm_t_resellers').innerHTML=admTable(d.resellers,[['name','分销商'],['contact','联系'],['rate','佣金率',function(r){return (r.rate*100)+'%'}],['due','累计应付¥',function(r){return Math.round(paid.filter(function(o){return o.reseller===r.name}).reduce(function(s,o){return s+o.commission},0)*100)/100}]])}
+admRender();
+if(typeof module!=="undefined")module.exports={admCreateOrder:admCreateOrder,admConfirmOrder:admConfirmOrder,admVerifyCode:admVerifyCode,admAddCustomer:admAddCustomer,admAddReseller:admAddReseller,admExport:admExport,admImport:admImport,admLoad:admLoad};
+</script>
+</body></html>
