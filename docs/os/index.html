@@ -252,7 +252,7 @@ tbody tr.clickable{cursor:pointer}
  <h1>BAIZE GEO OS<small>AGENCY CONSOLE</small></h1></div>
  <nav id="nav" aria-label="模块导航"></nav>
  <div class="sidefoot"><div class="avatar">六</div>
-  <div class="who"><b>六总 · opc|白泽</b><span><i class="dot"></i>借AI之翼，立财富之基</span><span class="ver">BAIZE OS v3.0 · 2026-12-23</span></div></div>
+  <div class="who"><b>六总 · opc|白泽</b><span><i class="dot"></i>借AI之翼，立财富之基</span><span class="ver">BAIZE OS v3.1 · 2026-12-23</span></div></div>
 </aside>
 <div class="scrim" id="scrim" onclick="toggleSide(false)"></div>
 <div class="maincol">
@@ -278,7 +278,7 @@ tbody tr.clickable{cursor:pointer}
 "use strict";
 /* ============ 角色 / 权限 / 模块（与骨架版一致） ============ */
 const ROLES={Owner:"全部管理",Admin:"日常运营",Strategist:"研究诊断策略",Operator:"内容发布交付",Finance:"收款退款佣金",Client:"只看授权项目",Partner:"只看自己推荐"};
-const PERM={Owner:"*",Admin:"*",Strategist:["dash","intel","diag","prompt","content","report"],Operator:["dash","content","channel","report","clients"],Finance:["dash","finance","partner","crm"],Client:["portal"],Partner:["partnerPortal"]};
+const PERM={Owner:"*",Admin:"*",Strategist:["dash","intel","diag","prompt","kb","content","report"],Operator:["dash","kb","content","channel","report","clients"],Finance:["dash","finance","partner","crm"],Client:["portal"],Partner:["partnerPortal"]};
 const MODS=[
 ["dash","01 经营总览",null,"全盘数字、管道、提醒，一眼看清今天该干什么"],
 ["crm","02 CRM 销售中心","leads","线索从新线索推进到已成交，管道金额实时联动"],
@@ -286,6 +286,7 @@ const MODS=[
 ["intel","04 行业竞争情报","competitors","竞品在哪些引擎被引用、占了什么关键词"],
 ["diag","05 GEO 诊断中心","audits","接 GEO 审计工具跑六维分，录入后沉淀为客户资产"],
 ["prompt","06 Prompt 监测","prompts","五引擎采样：买家问题里有没有提及、有没有引用官网"],
+["kb","知识库","knowledge","可信知识沉淀：分类/标签/搜索/导入，品牌事实母库联动内容生产"],
 ["content","07 内容生产中心","contents","Brief → 生产中 → 待审核 → 已发布流水线"],
 ["channel","08 渠道分发中心","channels","内容分发到官网/媒体/目录站，跟踪收录"],
 ["report","09 客户报告中心","reports","一键汇总生成客户月报，可打印导出 PDF"],
@@ -303,7 +304,8 @@ clients:[["name","企业名称"],["industry","行业"],["site","官网"],["pkg",
 competitors:[["name","竞品/同行"],["industry","行业"],["site","官网/信源"],["kw","关键词"],["note","情报备注"]],
 audits:[["client","客户"],["site","检测网址"],["score","六维总分","number"],["mention","AI提及情况"],["gap","差距分析"],["status","状态","待诊断|诊断中|已出报告"]],
 prompts:[["client","客户"],["q","买家问题"],["engine","引擎","ChatGPT|Perplexity|DeepSeek|豆包|腾讯元宝"],["mentioned","是否提及","是|否"],["cited","是否引用官网","是|否"],["date","采样日期","date"]],
-contents:[["title","内容标题"],["client","客户"],["type","类型","FAQ|答案页|品牌事实页|行业文章|llms.txt|Schema"],["status","状态","Brief|生产中|待审核|已发布"],["channel","发布渠道"]],
+knowledge:[["title","知识标题"],["client","归属客户/品牌"],["cat","分类","品牌事实|产品服务|客户案例|行业知识|FAQ素材|信源素材|其他"],["tags","标签（逗号分隔）"],["body","正文/要点"],["source","来源"],["status","状态","可引用|待核实|草稿|已过期"]],
+contents:[["title","内容标题"],["client","客户"],["type","类型","FAQ|答案页|品牌事实页|行业文章|llms.txt|Schema"],["status","状态","Brief|生产中|待审核|已发布"],["channel","发布渠道"],["brief","Brief/引用要点"]],
 channels:[["name","渠道名称"],["type","类型","官网|WordPress|媒体|目录站|公众号|知乎"],["client","客户"],["url","链接"],["status","状态","待分发|已分发|已收录"]],
 reports:[["client","客户"],["period","报告期"],["mentionRate","提及率%","number"],["citeRate","引用率%","number"],["summary","效果摘要"],["status","状态","草稿|已发送|客户已确认"]],
 invoices:[["client","客户"],["item","项目","诊断费|实施费|月度服务费|退款"],["amount","金额¥","number"],["status","状态","待收款|已收款|已退款"],["date","日期","date"],["partner","推荐代理"]],
@@ -318,6 +320,7 @@ clients:"还没有客户。成交后在这里建档，续费日期填好，总�
 competitors:"还没有竞品情报。记录同行在哪些 AI 引擎被引用，诊断时就是差距证据。",
 audits:"还没有诊断记录。点上方「打开 GEO 审计工具」跑完六维分，再快速录入。",
 prompts:"还没有采样记录。拿买家真实问题去五引擎各问一遍，提及/引用逐条录入。",
+knowledge:"还没有知识条目。粘贴文本或导入 .txt/.md 文件批量入库，或点「载入白泽品牌事实母库」先建自有母库。",
 contents:"还没有内容。先建一条 Brief，标题写买家问题，类型选 FAQ 或答案页。",
 channels:"还没有分发渠道。内容发布后登记链接，跟踪是否被收录。",
 reports:"还没有报告记录。用上方「一键生成月报」汇总数据，生成后可存档到这里。",
@@ -354,6 +357,11 @@ prompts:[
 {client:"示例·教育培训机构",q:"本地培训机构哪家好",engine:"DeepSeek",mentioned:"是",cited:"否",date:"2026-12-20"},
 {client:"示例·教育培训机构",q:"成人培训推荐",engine:"ChatGPT",mentioned:"否",cited:"否",date:"2026-12-20"},
 {client:"示例·教育培训机构",q:"成人培训推荐",engine:"腾讯元宝",mentioned:"是",cited:"否",date:"2026-12-20"}],
+knowledge:[
+{title:"示例·品牌事实：定位与服务范围",client:"示例客户（演示数据）",cat:"品牌事实",tags:"品牌,定位,服务",body:"示例客户是一家 AI 工具公司，服务中小企业做 AI 搜索可见性优化。核心服务：GEO 诊断、内容实施、月度监测。所有对外内容引用品牌定位时以此条为准，不夸大、不承诺排名。",source:"客户官网/访谈",status:"可引用"},
+{title:"示例·产品事实：诊断交付物",client:"示例客户（演示数据）",cat:"产品服务",tags:"诊断,交付物,价格",body:"GEO 诊断交付：六维审计报告、五引擎提及/引用基线、竞品差距清单、30 天修复清单。诊断费 ¥499，实施与月度监测另行报价。",source:"服务手册",status:"可引用"},
+{title:"示例·FAQ素材：GEO 和 SEO 区别",client:"示例客户（演示数据）",cat:"FAQ素材",tags:"FAQ,GEO,SEO",body:"SEO 优化的是搜索结果排名；GEO 优化的是 AI 答案里是否提及品牌、是否引用官网为信源。两者都要可抓取、结构化、可信信源，但 GEO 更强调答案优先与事实一致性。",source:"行业资料整理",status:"待核实"},
+{title:"示例·行业知识：五引擎采样口径",client:"",cat:"行业知识",tags:"监测,采样,口径",body:"同一买家问题逐引擎提问（ChatGPT/Perplexity/DeepSeek/豆包/腾讯元宝），分别记录是否提及品牌、是否引用官网，注明采样日期。提及率与引用率随样本量变化，报告须注明口径。",source:"内部方法论",status:"可引用"}],
 contents:[
 {title:"示例·品牌事实页",client:"示例客户（演示数据）",type:"品牌事实页",status:"待审核",channel:"官网"},
 {title:"示例·常见问题FAQ（20问）",client:"示例客户（演示数据）",type:"FAQ",status:"生产中",channel:"官网"},
@@ -404,11 +412,11 @@ function sum(c,f,cond){return DB[c].filter(cond||(()=>1)).reduce((s,r)=>s+num(r[
 function allowed(m){const p=PERM[$("role").value];return p==="*"||p.includes(m)}
 function hasDemo(){return COLLS.some(c=>DB[c].some(r=>isDemo(r)))}
 function clientNames(){const s=new Set();DB.clients.forEach(c=>c.name&&s.add(c.name));
- ["audits","prompts","contents","channels","reports","invoices"].forEach(c=>DB[c].forEach(r=>r.client&&s.add(r.client)));return[...s]}
+ ["audits","prompts","knowledge","contents","channels","reports","invoices"].forEach(c=>DB[c].forEach(r=>r.client&&s.add(r.client)));return[...s]}
 /* 状态标签着色 */
 const TAGCLS={"已成交":"ok","服务中":"ok","已出报告":"ok","已发布":"ok","已收录":"ok","已收款":"ok","已签约":"ok","已完成":"ok","客户已确认":"ok","是":"ok",
 "待续费":"warn","待审核":"warn","待收款":"warn","待诊断":"warn","待分发":"warn","已报价":"warn","进行中":"warn","诊断中":"warn","草稿":"warn","洽谈中":"warn",
-"已流失":"bad","已退款":"bad","已结束":"grey","否":"grey","新线索":"grey","Brief":"grey","待办":"grey","潜在":"grey","已结算":"grey"};
+"可引用":"ok","待核实":"warn","已过期":"bad","已流失":"bad","已退款":"bad","已结束":"grey","否":"grey","新线索":"grey","Brief":"grey","待办":"grey","潜在":"grey","已结算":"grey"};
 function tag(v){if(v===""||v==null)return '<span class="tag grey">—</span>';const c=TAGCLS[v]||"";return `<span class="tag ${c}">${esc(v)}</span>`}
 function scoreBadge(v){const n=num(v);const c=n>=70?"hi":n>=50?"":"lo";return `<span class="score ${c}">${esc(v===""?"—":v)}</span>`}
 function cell(c,f,r){const v=r[f[0]];
@@ -416,7 +424,7 @@ function cell(c,f,r){const v=r[f[0]];
  if(f[2]&&f[2].includes("|"))return tag(v);
  if(f[2]==="number"&&/amount|value|earned/.test(f[0]))return money(v);
  if(f[0]==="site"||f[0]==="url"){if(!v)return "—";const href=/^https?:\/\//.test(v)?v:"https://"+v;return `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(v)}</a>`}
- return esc(v===""||v==null?"—":v)}
+ const t=String(v??"");return esc(t===""?"—":t.length>56?t.slice(0,56)+"…":t)}
 /* ============ 导航 / 路由 ============ */
 
 /* ===== 专业后台视觉系统：图标 / 侧栏 / 主题（借鉴 sub2api 设计语言，原创实现） ===== */
@@ -427,6 +435,7 @@ clients:'<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>',
 intel:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
 diag:'<path d="M3 12h4l3 8 4-16 3 8h4"/>',
 prompt:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+kb:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
 content:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
 channel:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
 report:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15v-2M12 15V9M15 15v-4"/>',
@@ -444,9 +453,9 @@ function toggleTheme(){const cur=document.documentElement.dataset.theme==="dark"
 try{if(localStorage.getItem("baize-os-theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}
 function nav(){const r=$("role").value;
  const cnt={crm:DB.leads.filter(l=>!["已成交","已流失"].includes(l.stage)).length,clients:DB.clients.length,
-  diag:DB.audits.filter(a=>a.status!=="已出报告").length,content:DB.contents.filter(c=>c.status==="待审核").length,
+  diag:DB.audits.filter(a=>a.status!=="已出报告").length,kb:DB.knowledge.filter(k=>k.status==="可引用").length,content:DB.contents.filter(c=>c.status==="待审核").length,
   finance:DB.invoices.filter(i=>i.status==="待收款").length};
- const GRP={dash:"经营",crm:"经营",clients:"经营",intel:"交付",diag:"交付",prompt:"交付",content:"交付",channel:"交付",report:"交付",finance:"商业",partner:"商业",settings:"商业",portal:"双门户",partnerPortal:"双门户"};
+ const GRP={dash:"经营",crm:"经营",clients:"经营",intel:"交付",diag:"交付",prompt:"交付",kb:"交付",content:"交付",channel:"交付",report:"交付",finance:"商业",partner:"商业",settings:"商业",portal:"双门户",partnerPortal:"双门户"};
  let h="",lastGrp="";
  MODS.forEach((m,i)=>{if(!allowed(m[0]))return;
   if(GRP[m[0]]!==lastGrp){lastGrp=GRP[m[0]];h+=`<div class="grp">${lastGrp}</div>`}
@@ -466,7 +475,7 @@ function clearDemo(){if(!confirm("清空所有带「示例」字样的数据？�
 function render(){if(!allowed(cur)){const p=PERM[$("role").value];cur=p==="*"?"dash":p[0]}
  const m=MODS.find(x=>x[0]===cur);nav();
  ({dash,crm,clients:clientsPage,intel:()=>generic("intel"),diag,prompt:promptPage,content,channel:()=>generic("channel"),
-  report:reportPage,finance,partner:()=>generic("partner"),settings,portal,partnerPortal}[cur]||dash)(m)}
+  kb:knowledgePage,report:reportPage,finance,partner:()=>generic("partner"),settings,portal,partnerPortal}[cur]||dash)(m)}
 /* ============ 图表（纯 CSS / SVG，零依赖） ============ */
 function barRows(items){const max=Math.max(1,...items.map(i=>i.val));
  return `<div class="bars">${items.map(i=>`<div class="barrow"><span class="lb" title="${esc(i.label)}">${esc(i.label)}</span>
@@ -546,7 +555,7 @@ function dash(m){
   :'<p class="note">暂无操作记录，新增/编辑后这里自动留痕。</p>';
  const statCard=(k,i)=>`<div class="card kpi ${k[3]?"alert":""}"><div class="kic" style="background:${KCOL[i%8][0]};color:${KCOL[i%8][1]}">${icon(["finance","finance","crm","prompt"][i]||"dash")}</div><span>${k[0]}</span><b>${k[1]}</b><div class="ctx">${k[2]}</div></div>`;
  $("main").innerHTML=demoBanner()
- +`<div class="hello"><div><h2>${greet}，六总</h2><p>${today()} · BAIZE GEO Agency Console ${"v3.0 · 2026-12-23"} · 闭环：获客 → 诊断 → 成交 → 交付 → 续费 → 代理复制</p></div>
+ +`<div class="hello"><div><h2>${greet}，六总</h2><p>${today()} · BAIZE GEO Agency Console ${"v3.1 · 2026-12-23"} · 闭环：获客 → 诊断 → 成交 → 交付 → 续费 → 代理复制</p></div>
  <div class="qa"><button onclick="go('diag')">+ 录诊断</button><button onclick="go('crm')">+ 加线索</button><button onclick="go('finance')">记收款</button><button onclick="go('report')">出月报</button></div></div>
  <div class="statgrid">${[kpis[0],kpis[1],kpis[2],kpis[6]].map(statCard).join("")}</div>
  <div class="ministats">${[kpis[3],kpis[4],kpis[5],kpis[7]].map(k=>`<div class="mini"><span>${k[0]}<br><small>${k[2]}</small></span><b>${k[1]}</b></div>`).join("")}</div>
@@ -609,8 +618,8 @@ function openDetail(c,i){const r=DB[c][i];if(!r)return;
  const title=r.name||r.title||r.client||(MODNAME[c]||c);
  $("drawer").innerHTML=`<div class="dhead"><h3>${esc(title)}</h3><button class="sm" onclick="closeDetail()">✕ 关闭</button></div>
  <div class="dbody"><p class="note" style="margin-top:0">${esc(MODNAME[c]||c)} · 详情</p>
- ${F[c].map(f=>`<div class="drow"><span>${f[1]}</span><b>${cell(c,f,r)}</b></div>`).join("")}</div>
- <div class="dfoot"><button class="pri" style="flex:1" onclick="closeDetail();openForm('${c}',${i})">编辑</button>
+ ${F[c].map(f=>`<div class="drow"><span>${f[1]}</span><b style="white-space:pre-wrap;text-align:right">${(f[0]==="body"||f[0]==="brief")?esc(r[f[0]]||"—"):cell(c,f,r)}</b></div>`).join("")}</div>
+ <div class="dfoot">${c==="knowledge"?`<button class="pri" style="flex:1" onclick="closeDetail();briefFromKb(${i})">引用生成内容 Brief</button><button onclick="copyKb(${i})">复制正文</button>`:""}<button class="${c==="knowledge"?"":"pri"}" style="flex:1" onclick="closeDetail();openForm('${c}',${i})">编辑</button>
  <button class="ghost" onclick="closeDetail();delRec('${c}',${i})">删除</button></div>`;
  $("drawer").classList.add("open");$("dscrim").classList.add("show")}
 function closeDetail(){$("drawer").classList.remove("open");$("dscrim").classList.remove("show")}
@@ -658,11 +667,12 @@ function content(m){const head=phead(m,viewSeg("contentView"))+demoBanner()
  +`<div class="row" style="margin-top:0"><button class="pri" onclick="openForm('contents',-1)">+ 新增内容</button>
    <span class="tag warn">待审核 ${DB.contents.filter(c=>c.status==="待审核").length}</span>
    <span class="tag ok">已发布 ${DB.contents.filter(c=>c.status==="已发布").length}</span></div>`;
- if(ui.contentView==="table"){$("main").innerHTML=head+`<div class="row" style="margin-top:0"><input placeholder="搜索内容…" oninput="filterTbl(this)"></div>`+tbl("contents");return}
- $("main").innerHTML=head+(DB.contents.length?board("contents","status",CSTAT,(r,i)=>`
+ const kbPanel=kbBriefPanel();
+ if(ui.contentView==="table"){$("main").innerHTML=head+kbPanel+`<div class="row" style="margin-top:0"><input placeholder="搜索内容…" oninput="filterTbl(this)"></div>`+tbl("contents");return}
+ $("main").innerHTML=head+kbPanel+(DB.contents.length?board("contents","status",CSTAT,(r,i)=>`
   <div class="kcard" draggable="true" ondragstart="dragStart(event,'contents',${i})" ondragend="this.classList.remove('dragging')">
    <div class="t">${esc(r.title)}</div>
-   <div class="m">${esc(r.client||"—")}</div>
+   <div class="m">${esc(r.client||"—")}</div>${r.brief?`<div class="m">${esc(String(r.brief).slice(0,72))}…</div>`:""}
    <div class="f"><span>${tag(r.type)} ${r.channel?tag(r.channel):""}</span><button class="sm" onclick="openForm('contents',${i})">编辑</button></div></div>`)
   :tbl("contents"))}
 /* ============ 05 GEO 诊断中心 ============ */
@@ -726,6 +736,153 @@ function promptPage(m){const names=clientNames();
   <span class="note">采样方法：同一买家问题，逐个引擎问一遍，提及/引用分别记录，注明日期。</span></div>
  <div class="panel"><h3>引擎 × 提及/引用矩阵</h3><p class="note">提及率看「有没有被点名」，引用率看「官网是不是信源」——后者才是 GEO 的硬指标。</p>${matrix}</div>`
  +toolbar("prompts")+tbl("prompts",true,entries)}
+
+/* ============ 知识库（v3.1 新增：条目/分类标签/搜索/导入/品牌事实母库/引用生成 Brief） ============ */
+const KB_CATS=["品牌事实","产品服务","客户案例","行业知识","FAQ素材","信源素材","其他"];
+function kbTags(){const m=new Map();DB.knowledge.forEach(k=>String(k.tags||"").split(/[,，、\s]+/).filter(Boolean)
+ .forEach(t=>m.set(t,(m.get(t)||0)+1)));return[...m.entries()].sort((a,b)=>b[1]-a[1])}
+function brandFacts(client){return DB.knowledge.filter(k=>k.cat==="品牌事实"&&k.status!=="已过期"
+ &&(client?(k.client||"")===client:!(k.client)))}
+function kbClientOptions(sel){const s=new Set(["opc|白泽（自有）"]);clientNames().forEach(n=>s.add(n));
+ DB.knowledge.forEach(k=>k.client&&s.add(k.client));
+ return[...s].map(n=>`<option ${sel===n?"selected":""}>${esc(n)}</option>`).join("")}
+function knowledgePage(m){
+ if(ui.kbClient===undefined)ui.kbClient="opc|白泽（自有）";
+ const facts=brandFacts(ui.kbClient==="opc|白泽（自有）"?"":ui.kbClient)
+  .concat(ui.kbClient==="opc|白泽（自有）"?DB.knowledge.filter(k=>k.cat==="品牌事实"&&k.client==="opc|白泽（自有）"):[]);
+ const uniqFacts=[...new Map(facts.map(k=>[k.title+"|"+k.client,k])).values()];
+ const tags=kbTags();
+ const catRows=KB_CATS.map(c=>({label:c,val:DB.knowledge.filter(k=>k.cat===c).length,
+  display:DB.knowledge.filter(k=>k.cat===c).length+" 条"})).filter(x=>x.val>0);
+ $("main").innerHTML=phead(m)+demoBanner()
+ +`<div class="grid" style="margin-bottom:14px">
+  <div class="card kpi"><b>${DB.knowledge.length}</b><span>知识条目</span><div class="ctx">分类 ${new Set(DB.knowledge.map(k=>k.cat)).size} · 标签 ${tags.length}</div></div>
+  <div class="card kpi"><b>${DB.knowledge.filter(k=>k.status==="可引用").length}</b><span>可引用</span><div class="ctx">内容生产只引用可引用条目</div></div>
+  <div class="card kpi"><b>${DB.knowledge.filter(k=>k.cat==="品牌事实").length}</b><span>品牌事实</span><div class="ctx">母库联动全站内容口径</div></div>
+  <div class="card kpi ${DB.knowledge.some(k=>k.status==="待核实")?"alert":""}"><b>${DB.knowledge.filter(k=>k.status==="待核实").length}</b><span>待核实</span><div class="ctx">核实后改「可引用」再用</div></div></div>
+ <div class="panel"><h3>品牌事实母库</h3>
+  <p class="note">选品牌/客户，母库自动汇总其全部「品牌事实」条目；生成内容 Brief 时自动带入，保证口径一致、不编造。母库为空时先载入模板或在下方导入。</p>
+  <div class="row" style="margin-top:0"><label class="note">品牌/客户
+   <select onchange="ui.kbClient=this.value;render()">${kbClientOptions(ui.kbClient)}</select></label>
+   <button onclick="copyBrandFacts()">复制母库文本</button>
+   <button onclick="seedBaizeFacts()">载入白泽品牌事实母库</button>
+   <button onclick="exportKb()">导出知识库（Markdown）</button></div>
+  ${uniqFacts.length?`<div class="remind">${uniqFacts.map(k=>`<div class="it"><span><b>${esc(k.title)}</b><br><small>${esc(String(k.body||"").slice(0,120))}${String(k.body||"").length>120?"…":""}</small></span>${tag(k.status)}</div>`).join("")}</div>`
+   :'<p class="note">该品牌母库还是空的。点「载入白泽品牌事实母库」建自有母库，或新增分类为「品牌事实」的条目。</p>'}
+ </div>
+ <div class="panel"><h3>导入知识</h3>
+  <p class="note">粘贴文本或选文件（.txt / .md / .csv / .json）批量入库。Markdown 按 # 标题拆条；勾选「按段落拆分」则按空行拆条。重复标题自动跳过。导入后状态为「待核实」，核实再改「可引用」。</p>
+  <form class="qa" onsubmit="kbImportPaste(event)">
+   <div><label>归属客户/品牌</label><input id="kb_client" list="dlf_clients2" placeholder="留空=通用知识"></div>
+   <div><label>分类</label><select id="kb_cat">${KB_CATS.map(c=>`<option>${c}</option>`).join("")}</select></div>
+   <div><label>标签（逗号分隔）</label><input id="kb_tags" placeholder="如 品牌,FAQ"></div>
+   <div><label>来源</label><input id="kb_source" placeholder="如 客户官网/访谈"></div>
+   <div><label><input type="checkbox" id="kb_split" style="height:auto"> 按段落拆分</label></div>
+   <div><button class="pri" type="submit">导入粘贴文本</button></div>
+  </form>
+  <datalist id="dlf_clients2">${clientNames().map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+  <textarea id="kb_text" rows="6" style="width:100%;margin-top:12px" placeholder="把知识文本粘贴到这里。第一行作标题；多个主题用 # 标题分隔，或勾选按段落拆分。"></textarea>
+  <div class="row"><label class="note">或选文件导入 <input type="file" accept=".txt,.md,.csv,.json,text/plain,text/markdown" onchange="kbImportFile(this)"></label>
+  <span class="note">文件只在本机浏览器解析，不上传。</span></div>
+ </div>
+ ${tags.length?`<div class="panel"><h3>标签</h3><div class="chips">${tags.map(([t,n])=>`<button class="chip ${ls("knowledge").q===t?"on":""}" onclick="kbTagSearch('${esc(t).replace(/'/g,"\\'")}')">${esc(t)} ${n}</button>`).join("")}</div>
+  ${catRows.length?barRows(catRows):""}</div>`:""}
+ <h3 style="margin:18px 0 10px">全部条目（搜索标题/正文/标签，点行看详情并引用生成 Brief）</h3>`
+ +toolbar("knowledge")+tbl("knowledge")}
+function kbTagSearch(t){const st=ls("knowledge");st.q=st.q===t?"":t;st.page=1;render()}
+function kbMeta(){return{client:$("kb_client").value.trim(),cat:$("kb_cat").value,
+ tags:$("kb_tags").value.trim(),source:$("kb_source").value.trim()||"手动导入"}}
+function parseKbText(text,meta,splitPara){
+ const clean=String(text||"").replace(/\r\n/g,"\n").trim();if(!clean)return[];
+ let chunks=[];
+ if(/^#{1,3}\s/m.test(clean))chunks=clean.split(/\n(?=#{1,3}\s)/);
+ else if(splitPara)chunks=clean.split(/\n\s*\n/);
+ else chunks=[clean];
+ return chunks.map(ch=>{const lines=ch.trim().split("\n").filter((l,i)=>i===0||l.trim()!=="");
+  if(!lines.length)return null;
+  const title=lines[0].replace(/^#{1,6}\s*/,"").replace(/^[-*]\s*/,"").trim().slice(0,80)||"未命名知识";
+  const body=(lines.length>1?lines.slice(1).join("\n"):lines[0]).trim();
+  return{title,client:meta.client,cat:meta.cat,tags:meta.tags,body,source:meta.source,status:"待核实"}})
+ .filter(x=>x&&x.body)}
+function kbAddEntries(entries){
+ let added=0,skipped=0;
+ entries.forEach(e=>{if(DB.knowledge.some(k=>k.title===e.title&&(k.client||"")===(e.client||""))){skipped++;return}
+  DB.knowledge.push(e);added++});
+ if(added){log(`导入知识 ${added} 条`);save()}
+ return{added,skipped}}
+function kbImportPaste(e){e.preventDefault();
+ const entries=parseKbText($("kb_text").value,kbMeta(),$("kb_split").checked);
+ if(!entries.length){toast("先粘贴知识文本");return}
+ const r=kbAddEntries(entries);render();
+ toast(`导入完成：新增 ${r.added} 条${r.skipped?"，跳过重复 "+r.skipped+" 条":""}，状态待核实`)}
+function kbImportFile(inp){const file=inp.files[0];inp.value="";if(!file)return;
+ const meta=kbMeta();meta.source=meta.source==="手动导入"?"文件导入："+file.name:meta.source;
+ file.text().then(t=>{let entries=[];
+  if(file.name.toLowerCase().endsWith(".json")){try{const d=JSON.parse(t);
+   const arr=Array.isArray(d)?d:(d.knowledge||[]);
+   entries=arr.map(x=>({title:String(x.title||x.name||"未命名知识").slice(0,80),
+    client:String(x.client||meta.client||""),cat:KB_CATS.includes(x.cat)?x.cat:meta.cat,
+    tags:String(x.tags||meta.tags||""),body:String(x.body||x.content||x.text||""),
+    source:String(x.source||meta.source),status:"待核实"})).filter(x=>x.body)}
+  catch(err){alert("JSON 解析失败，请检查文件格式");return}}
+  else entries=parseKbText(t,meta,$("kb_split").checked);
+  if(!entries.length){alert("文件里没解析出知识条目");return}
+  const r=kbAddEntries(entries);render();
+  toast(`文件导入完成：新增 ${r.added} 条${r.skipped?"，跳过重复 "+r.skipped+" 条":""}`)})
+ .catch(()=>alert("文件读取失败"))}
+function seedBaizeFacts(){
+ const rows=[
+ {title:"品牌事实：opc|白泽定位",cat:"品牌事实",tags:"品牌,定位,白泽",body:"opc|白泽：借AI之翼，立财富之基，守修行之魂。白泽知万物，智启新世界。以 AI 为工具、以商业创造价值、以财富承载愿力。主做 AI 一人公司与 GEO（生成式引擎优化）服务。",source:"品牌定版",status:"可引用"},
+ {title:"品牌事实：GEO 服务与货架",cat:"品牌事实",tags:"品牌,GEO,价格",body:"白泽 GEO 服务：免费工具全开放（审计/改写/监测/部署包）；《OPC 一人公司 AI 工作流包》¥99；1 对 1 诊断 ¥499（爱发电 afdian.com/a/opcbaize）。不承诺 AI 引用、排名或收入，GEO 是长期运营：可抓取→可理解→可引用→可监测。",source:"爱发电货架",status:"可引用"},
+ {title:"品牌事实：内容口径红线",cat:"品牌事实",tags:"品牌,合规,口径",body:"对外内容不提个人工作状态与私生活；不称正式道家弟子（公开身份：修普贤行愿的白泽、学道家智慧、做 AI 一人公司）；不保证引用/排名/收入，不刷量，不编造客户与数据。",source:"品牌规范",status:"可引用"}];
+ let added=0;rows.forEach(r=>{const e={client:"opc|白泽（自有）",...r};
+  if(!DB.knowledge.some(k=>k.title===e.title)){DB.knowledge.push(e);added++}});
+ if(added){log("载入白泽品牌事实母库 "+added+" 条");save()}
+ render();toast(added?`白泽品牌事实母库已载入 ${added} 条`:"母库已存在，未重复载入")}
+function copyBrandFacts(){const client=ui.kbClient||"opc|白泽（自有）";
+ const facts=DB.knowledge.filter(k=>k.cat==="品牌事实"&&k.status!=="已过期"
+  &&((k.client||"")===client||(client==="opc|白泽（自有）"&&!k.client)));
+ if(!facts.length){toast("母库为空，先载入或新增品牌事实");return}
+ const text=`【${client} 品牌事实母库】\n`+facts.map(k=>`- ${k.title}：${k.body}`).join("\n");
+ const done=()=>toast("品牌事实母库已复制");
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,()=>fallbackCopy(text,done));
+ else fallbackCopy(text,done)}
+function copyKb(i){const k=DB.knowledge[i];if(!k)return;
+ const text=`${k.title}\n${k.body||""}`;
+ const done=()=>toast("知识正文已复制");
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,()=>fallbackCopy(text,done));
+ else fallbackCopy(text,done)}
+function exportKb(){if(!DB.knowledge.length){toast("知识库为空");return}
+ const md="# BAIZE 知识库导出 "+today()+"\n\n"+DB.knowledge.map(k=>
+  `## ${k.title}\n\n- 归属：${k.client||"通用"}｜分类：${k.cat}｜标签：${k.tags||"—"}｜状态：${k.status}｜来源：${k.source||"—"}\n\n${k.body||""}\n`).join("\n");
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([md],{type:"text/markdown"}));
+ a.download="baize-knowledge-"+today()+".md";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("知识库已导出 Markdown")}
+function kbBriefPanel(){const usable=DB.knowledge.map((k,i)=>({k,i})).filter(x=>x.k.status==="可引用");
+ return `<div class="panel"><h3>从知识库生成内容 Brief</h3>
+ <p class="note">选一条「可引用」知识，自动生成 Brief 进流水线，并带入该客户品牌事实母库口径。知识库为空或无可引用条目时，先去知识库导入并核实。</p>
+ <div class="row" style="margin-top:0">
+  <select id="kb_brief_sel" style="min-width:220px">${usable.length?usable.map(x=>`<option value="${x.i}">${esc(x.k.title)}（${esc(x.k.cat)}${x.k.client?" · "+esc(x.k.client):""}）</option>`).join(""):'<option value="">暂无可引用知识</option>'}</select>
+  <select id="kb_brief_type"><option>FAQ</option><option>答案页</option><option>品牌事实页</option><option>行业文章</option></select>
+  <button class="pri" onclick="briefFromKbSel()">生成 Brief</button>
+  <button onclick="go('kb')">去知识库</button></div></div>`}
+function briefFromKbSel(){const sel=$("kb_brief_sel");if(!sel||sel.value===""){toast("暂无可引用知识，先去知识库导入并核实");return}
+ briefFromKb(+sel.value,$("kb_brief_type").value)}
+function briefFromKb(i,type){const k=DB.knowledge[i];if(!k)return;
+ if(k.status!=="可引用"&&!confirm(`这条知识状态是「${k.status}」，未核实引用可能出错。仍要生成 Brief？`))return;
+ const client=k.client||"";
+ const facts=DB.knowledge.filter(x=>x.cat==="品牌事实"&&x.status==="可引用"
+  &&((x.client||"")===client||(!client&&x.client==="opc|白泽（自有）")));
+ const brief=`【Brief】引用知识：「${k.title}」（${k.cat}${k.tags?"｜标签 "+k.tags:""}｜来源 ${k.source||"—"}）\n`
+  +`要点摘录：${String(k.body||"").slice(0,300)}\n`
+  +(facts.length?`品牌事实母库口径：${facts.map(f=>f.title.replace(/^品牌事实：/,"")+"——"+String(f.body||"").slice(0,120)).join("；")}\n`:"")
+  +`写作要求：答案优先、主张有出处、实体口径与母库一致；不编造数据，不保证引用/排名；文末 FAQ 覆盖买家追问。`;
+ DB.contents.push({title:(type||"答案页")+"："+k.title.replace(/^示例·/,""),client,
+  type:type||"答案页",status:"Brief",channel:"官网",brief});
+ log("引用知识生成 Brief「"+k.title+"」");save();go("content");
+ toast("Brief 已生成，进内容流水线")}
+
 /* ============ 10 财务中心 ============ */
 function finance(m){const rev=sum("invoices","amount",r=>r.status==="已收款"),
  due=sum("invoices","amount",r=>r.status==="待收款"),
@@ -883,7 +1040,7 @@ function settings(m){$("main").innerHTML=phead(m)+demoBanner()
  <div class="panel" id="set-role"><h3>角色与权限（7 角色）</h3><p class="note">顶部切换角色即可预览各角色可见范围；正式版为真实登录 + 服务端校验。</p>
  <div class="tblwrap"><table><thead><tr><th>角色</th><th>职责</th><th>可见模块</th></tr></thead><tbody>
  ${Object.entries(ROLES).map(([k,v])=>`<tr><td><b>${k}</b></td><td>${v}</td>
-  <td>${PERM[k]==="*"?"全部 12 模块 + 双门户":PERM[k].map(x=>{const mm=MODS.find(y=>y[0]===x);return mm?mm[1]:x}).join("、")}</td></tr>`).join("")}
+  <td>${PERM[k]==="*"?"全部 13 模块 + 双门户":PERM[k].map(x=>{const mm=MODS.find(y=>y[0]===x);return mm?mm[1]:x}).join("、")}</td></tr>`).join("")}
  </tbody></table></div></div>
  <div class="panel" id="set-data"><h3>数据与后端</h3>
  <p>当前：本机浏览器 localStorage（单人运营/演示），数据只存在这台设备的浏览器里，换设备不互通——请定期「导出备份」。</p>
@@ -900,7 +1057,7 @@ function settings(m){$("main").innerHTML=phead(m)+demoBanner()
  ${DB.log.length?`<div class="remind">${DB.log.slice(0,30).map(l=>`<div class="it"><span>${esc(l.a)}</span><span class="note">${esc(l.t)} · ${esc(l.role)}</span></div>`).join("")}</div>`:'<p class="note">暂无操作记录。</p>'}
  </div>`}
 /* ============ CRUD 表单 ============ */
-const LONG_FIELDS=["note","gap","summary","next","mention"];
+const LONG_FIELDS=["note","gap","summary","next","mention","body","brief"];
 function openForm(c,i){editColl=c;editIdx=i;const r=i>=0?DB[c][i]:{};
  $("dlgT").textContent=(i>=0?"编辑":"新增")+" · "+(MODNAME[c]||c);
  const dlClients=`<datalist id="dlf_clients">${clientNames().map(n=>`<option value="${esc(n)}">`).join("")}</datalist>`;
