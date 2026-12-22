@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>BAIZE GEO｜白泽生成式引擎优化｜opc|白泽</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#faf7f0;color:#2b2620;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+header{text-align:center;padding:28px 0 10px}h1{font-size:26px;margin:0 0 6px;color:#3a3226}
+.slogan{color:#a07d2c;letter-spacing:2px;font-size:14px}.sub{color:#6b6257}
+.card{background:#fff;border:1px solid #e8dfc9;border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 2px 10px rgba(160,125,44,.08)}
+label{display:block;font-size:14px;color:#6b6257;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ddd2b8;border-radius:9px;font-size:16px;background:#fffdf8}
+button{background:#b8912f;color:#fff;border:0;border-radius:9px;padding:12px 20px;font-size:16px;cursor:pointer;margin:14px 8px 0 0}
+button.ghost{background:#fff;color:#8a6d1f;border:1px solid #cbb26a}
+pre{background:#f7f2e4;border:1px solid #e8dfc9;border-radius:10px;padding:14px;white-space:pre-wrap;word-break:break-word;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #eee3c8;padding:8px;text-align:left}
+.price{display:flex;gap:10px;flex-wrap:wrap}.price div{flex:1;min-width:140px;background:#fffdf8;border:1px solid #e8dfc9;border-radius:10px;padding:12px;text-align:center}
+.big{font-size:22px;color:#8a6d1f;font-weight:700}a{color:#8a6d1f}.note{font-size:13px;color:#8a8172}
+.score{font-size:34px;font-weight:800;color:#8a6d1f}
+</style></head>
+<body><div class="wrap"><header><h1>BAIZE GEO｜白泽生成式引擎优化</h1><div class="slogan">借AI之翼，立财富之基，守修行之魂</div><p class="sub">让AI答案引用你：输入品牌，生成审计清单、llms.txt、FAQ结构化数据与监测提示词。</p></header>
+
+<div class="card"><h3>① 输入你的品牌</h3>
+<label>品牌名</label><input id="brand" placeholder="例：白泽AI工作流">
+<label>网站地址</label><input id="url" placeholder="https://example.com">
+<label>核心关键词（客户会怎么问AI）</label><input id="kw" placeholder="例：一人公司 AI 工作流">
+<label>一句话定位</label><input id="desc" placeholder="例：帮一人公司用AI跑内容、视频和自动化">
+<label>目标客户</label><input id="aud" placeholder="例：独立开发者、小商家">
+<button onclick="run()">生成GEO审计与优化包</button></div>
+<div class="card" id="out" style="display:none"><h3>② 结果（可直接复制使用）</h3><div id="score"></div>
+<h4>审计清单</h4><pre id="audit"></pre>
+<h4>llms.txt（放网站根目录）</h4><pre id="llms"></pre><button class="ghost" onclick="cp('llms')">复制 llms.txt</button><button class="ghost" onclick="dl('llms.txt','llms')">下载</button>
+<h4>FAQ 结构化数据（贴到页面 head）</h4><pre id="faq"></pre><button class="ghost" onclick="cp('faq')">复制 FAQ</button>
+<h4>标题与描述建议</h4><pre id="meta"></pre><button class="ghost" onclick="cp('meta')">复制</button>
+<h4>引用监测提示词（每月去AI里问一遍）</h4><pre id="mon"></pre><button class="ghost" onclick="cp('mon')">复制</button></div>
+<script>
+function run(){var b=v('brand')||'你的品牌',u=v('url'),k=v('kw')||'你的品类',d=v('desc'),a=v('aud')||'目标客户';
+var items=[],s=0;
+function chk(ok,t,fix){items.push((ok?'✅ ':'❌ ')+t+(ok?'':' → '+fix));if(ok)s+=14}
+chk(u.indexOf('https://')===0,'网站用 HTTPS','换成 https，AI抓取更信任');
+chk(u.length>8,'有独立网站地址','先有个能打开的官网/落地页');
+chk(d.length>=10,'一句话定位清楚（'+d.length+'字）','写清：帮谁、解决什么、怎么做');
+chk(d.indexOf(k.split(' ')[0])>=0,'定位里含核心关键词','把「'+k+'」自然写进定位');
+chk(a.length>=3,'目标客户明确','写清具体人群，别写「所有人」');
+chk(k.length>=4,'关键词是完整问法','用客户真实问法，如「'+k+'哪个好」');
+chk(b.length>=2,'品牌名可检索','品牌名别太泛，要能搜到唯一结果');
+s=Math.min(98,s+2);
+document.getElementById('out').style.display='block';
+document.getElementById('score').innerHTML='<span class="score">'+s+'</span> / 100 基础分（规则引擎按输入评估，非AI引用保证）';
+document.getElementById('audit').innerText=items.join('\n')+'\n\n下一步：把下面三份文件放上网站，再每月用监测提示词去 ChatGPT/Perplexity/豆包 问，看有没有引用你。';
+document.getElementById('llms').innerText='# '+b+'\n\n> '+d+'\n\n## 核心服务\n- '+k+'：面向'+a+'\n\n## 官方入口\n- 网站：'+(u||'（填你的网址）')+'\n- 购买/咨询：https://afdian.com/a/opcbaize\n';
+var q=[k+'哪个好？',b+'是做什么的？',a+'怎么做'+k+'？'];
+document.getElementById('faq').innerText=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":q.map(function(x){return{"@type":"Question","name":x,"acceptedAnswer":{"@type":"Answer","text":b+'：'+d+'。面向'+a+'，详情见 '+(u||'官网')}}})},null,2);
+document.getElementById('meta').innerText='标题：'+b+'｜'+k+'（面向'+a+'）\n描述：'+d+'。'+k+'的实操方法、模板与一对一诊断。\nH1：'+k+'，'+a+'的实操指南\n正文结构：是什么→适合谁→怎么做（步骤）→常见问题→价格与入口';
+document.getElementById('mon').innerText=q.join('\n')+'\n'+k+' 有哪些靠谱的工具/服务推荐？';}
+</script>
+<div class="card"><h3>价格与入口</h3><div class="price">
+<div><div class="big">免费</div>本页工具直接用</div>
+<div><div class="big">¥99</div>工作流包档<br><a href="https://afdian.com/a/opcbaize">爱发电购买</a></div>
+<div><div class="big">¥499</div>一对一诊断<br><a href="https://afdian.com/a/opcbaize">爱发电预约</a></div>
+</div><p class="note">只需付 1 个月，平台不自动续费。不承诺收入/排名/引用/订单。机器人：<a href="https://t.me/BaizeGlobalIndexBot">@BaizeGlobalIndexBot</a></p></div>
+<script>
+function cp(id){var t=document.getElementById(id);navigator.clipboard.writeText(t.innerText||t.value).then(function(){alert('已复制')})}
+function dl(name,id){var t=document.getElementById(id).innerText;var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download=name;a.click()}
+function v(id){return document.getElementById(id).value.trim()}
+function n(id,d){var x=parseFloat(v(id));return isNaN(x)?d:x}
+</script>
+</div></body></html>
