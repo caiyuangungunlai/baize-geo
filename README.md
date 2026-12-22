@@ -7,7 +7,17 @@
 **https://caiyuangungunlai.github.io/baize-geo/**
 
 手机/电脑点开就能用：输入参数出结果，可复制/下载。免费版直接用，付费档见爱发电 https://afdian.com/a/opcbaize
-让 ChatGPT/Perplexity/Claude/豆包等 AI 答案引用你：审计打分、生成 llms.txt/robots.txt/Schema/FAQ、引用监测提示词。零配置 Python 标准库。
+让 ChatGPT/Perplexity/DeepSeek/豆包/腾讯元宝等 AI 答案提到、引用你。零配置 Python 标准库。
+
+## 2026-12-22 优化（参考姚金刚GEO白皮书/GEOFlow公开方法）
+- **内容级审计**：粘贴正文查答案优先（开头1–2句直答）、主张出处、结构化、FAQ、llms.txt/Schema、实体一致、合规红线，逐项给分与改法。
+- **答案优先改写器**：输入问题+原文 → 直答/展开/可引用句/FAQ，只重组原文不编造事实。
+- **合规拦截**：绝对化承诺、保证引用/排名、刷量等话术命中即提示删改（315已曝光此类造假）。
+- **多平台引用监测库**：ChatGPT/Perplexity/DeepSeek/豆包/腾讯元宝同一组问题 + 记录表CSV下载。
+- **发布前质检门禁**：8项勾选打分，≥85可发布、70–84人工复核、<70拦截，合规项不过直接拦截。
+- 网页版新增 robots.txt 生成（放行GPTBot/ClaudeBot/PerplexityBot/Bytespider等AI爬虫）。
+
+致谢：方法灵感来自姚金刚《GEO白皮书：AI搜索时代的品牌增长新范式》与开源项目 GEOFlow（github.com/yaojingang/GEOFlow）的公开思路；本项目为原创实现，未复制其原文与AGPL代码。
 
 ```bash
 python3 baize_geo.py demo
